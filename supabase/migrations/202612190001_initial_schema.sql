@@ -14,6 +14,12 @@ create table public.profiles (
   updated_at timestamptz not null default now()
 );
 
+create table public.privacy_consents (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  policy_version text not null,
+  consented_at timestamptz not null default now()
+);
+
 create table public.airports (
   icao text primary key check (icao ~ '^[A-Z]{4}$'),
   name text not null,
@@ -50,11 +56,13 @@ create table public.bookings (
 
 create table public.flight_logs (
   id uuid primary key default gen_random_uuid(),
-  booking_id bigint references public.bookings (id),
-  pilot_id uuid not null references public.profiles (user_id),
+  booking_id bigint references public.bookings (id) on delete set null,
+  pilot_id uuid references public.profiles (user_id) on delete set null,
   callsign text not null,
   departure_icao text not null,
   arrival_icao text not null,
+  flight_date date not null default current_date,
+  on_vatsim boolean not null default false,
   aircraft text not null default '',
   simulator text not null default '',
   source text not null default 'manual',
@@ -68,6 +76,7 @@ create table public.flight_logs (
   block_off_time timestamptz,
   block_on_time timestamptz,
   comments text not null default '',
+  retention_expires_at timestamptz,
   acars_payload jsonb not null default '{}'::jsonb,
   last_latitude double precision,
   last_longitude double precision,
@@ -97,7 +106,7 @@ create table public.support_tickets (
   subject text not null check (char_length(subject) between 3 and 120),
   status text not null default 'open'
     check (status in ('open', 'in_progress', 'waiting_on_pilot', 'resolved', 'closed')),
-  assigned_to uuid references public.profiles (user_id),
+  assigned_to uuid references public.profiles (user_id) on delete set null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -105,7 +114,7 @@ create table public.support_tickets (
 create table public.ticket_messages (
   id bigint generated always as identity primary key,
   ticket_id uuid not null references public.support_tickets (id) on delete cascade,
-  author_id uuid not null references public.profiles (user_id),
+  author_id uuid references public.profiles (user_id) on delete set null,
   body text not null check (char_length(body) between 1 and 4000),
   created_at timestamptz not null default now()
 );
@@ -119,7 +128,7 @@ create table public.issue_reports (
   details text not null check (char_length(details) between 5 and 2000),
   status text not null default 'open' check (status in ('open', 'reviewing', 'resolved', 'dismissed')),
   staff_note text not null default '',
-  reviewed_by uuid references public.profiles (user_id),
+  reviewed_by uuid references public.profiles (user_id) on delete set null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -144,6 +153,8 @@ create index tickets_pilot_created_idx on public.support_tickets (pilot_id, crea
 create index tickets_status_updated_idx on public.support_tickets (status, updated_at desc);
 create index reports_status_created_idx on public.issue_reports (status, created_at desc);
 create index positions_flight_time_idx on public.flight_positions (flight_id, recorded_at);
+create index expired_pireps_idx on public.flight_logs (retention_expires_at)
+  where retention_expires_at is not null;
 
 insert into public.airports (icao, name) values
   ('KCLT', 'Charlotte Douglas International Airport'),
@@ -235,6 +246,10 @@ security definer
 set search_path = ''
 as $$
 begin
+  if new.raw_user_meta_data ->> 'privacy_consent' is distinct from 'true'
+     or nullif(trim(new.raw_user_meta_data ->> 'privacy_policy_version'), '') is null then
+    raise exception 'Privacy policy consent is required';
+  end if;
   insert into public.profiles (user_id, full_name, callsign, simulator)
   values (
     new.id,
@@ -245,7 +260,56 @@ begin
     )),
     coalesce(nullif(trim(new.raw_user_meta_data ->> 'simulator'), ''), 'Multiple simulators')
   );
+  insert into public.privacy_consents (user_id, policy_version)
+  values (new.id, new.raw_user_meta_data ->> 'privacy_policy_version');
   return new;
+end;
+$$;
+
+create or replace function public.handle_profile_deletion()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  delete from public.flight_positions
+   where flight_id in (
+     select id from public.flight_logs
+      where pilot_id = old.user_id and status = 'accepted'
+   );
+  update public.flight_logs
+     set pilot_id = null,
+         booking_id = null,
+         acars_payload = '{}'::jsonb,
+         comments = '',
+         last_latitude = null,
+         last_longitude = null,
+         last_altitude = null,
+         last_ground_speed = null,
+         last_phase = null,
+         retention_expires_at = now() + interval '12 months'
+   where pilot_id = old.user_id
+     and status = 'accepted';
+  delete from public.flight_logs where pilot_id = old.user_id;
+  return old;
+end;
+$$;
+
+create or replace function public.purge_expired_pireps()
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  removed_count integer;
+begin
+  delete from public.flight_logs
+   where pilot_id is null
+     and retention_expires_at <= now();
+  get diagnostics removed_count = row_count;
+  return removed_count;
 end;
 $$;
 
@@ -327,6 +391,10 @@ create trigger auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+create trigger profiles_before_delete
+  before delete on public.profiles
+  for each row execute function public.handle_profile_deletion();
+
 create trigger protect_profile_privileges
   before update on public.profiles
   for each row execute function public.protect_profile_privileges();
@@ -348,6 +416,7 @@ create trigger reports_touch_updated_at
   for each row execute function public.touch_updated_at();
 
 alter table public.profiles enable row level security;
+alter table public.privacy_consents enable row level security;
 alter table public.airports enable row level security;
 alter table public.aircraft enable row level security;
 alter table public.bookings enable row level security;
@@ -462,12 +531,15 @@ create policy "Staff resolve correction reports"
 
 revoke all on public.acars_sessions from anon, authenticated;
 revoke all on public.acars_login_attempts from anon, authenticated;
+revoke all on public.privacy_consents from public, anon, authenticated;
 revoke all on function public.acars_login_allowed(text) from public, anon, authenticated;
 revoke all on function public.record_acars_login_failure(text) from public, anon, authenticated;
 revoke all on function public.clear_acars_login_attempt(text) from public, anon, authenticated;
 grant execute on function public.acars_login_allowed(text) to service_role;
 grant execute on function public.record_acars_login_failure(text) to service_role;
 grant execute on function public.clear_acars_login_attempt(text) to service_role;
+revoke all on function public.purge_expired_pireps() from public, anon, authenticated;
+grant execute on function public.purge_expired_pireps() to service_role;
 revoke all on function public.staff_update_profile(uuid, text, text, text, text) from public, anon;
 grant execute on function public.staff_update_profile(uuid, text, text, text, text) to authenticated;
 revoke all on function public.is_staff() from public;
@@ -477,9 +549,10 @@ grant select on public.profiles, public.airports, public.aircraft, public.flight
 grant insert, update, delete on public.airports, public.aircraft to authenticated;
 grant select, insert, update on public.bookings to authenticated;
 grant select on public.flight_logs to anon, authenticated;
-grant insert (pilot_id, callsign, departure_icao, arrival_icao, aircraft, simulator, source, status)
+grant insert (pilot_id, callsign, departure_icao, arrival_icao, flight_date,
+  on_vatsim, aircraft, simulator, source, status)
   on public.flight_logs to authenticated;
-grant update (callsign, departure_icao, arrival_icao, aircraft, status)
+grant update (callsign, departure_icao, arrival_icao, aircraft, on_vatsim, status)
   on public.flight_logs to authenticated;
 grant select on public.flight_positions to authenticated;
 grant select, insert on public.support_tickets to authenticated;
@@ -494,4 +567,4 @@ grant usage, select on sequence public.aircraft_id_seq, public.bookings_id_seq,
 grant all on public.profiles, public.airports, public.aircraft, public.bookings,
   public.flight_logs, public.flight_positions, public.support_tickets,
   public.ticket_messages, public.issue_reports, public.acars_sessions,
-  public.acars_login_attempts to service_role;
+  public.acars_login_attempts, public.privacy_consents to service_role;

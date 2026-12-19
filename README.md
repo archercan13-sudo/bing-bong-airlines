@@ -4,7 +4,23 @@ A static GitHub Pages site with a Supabase-backed pilot portal, staff console, a
 
 ## Preview
 
-Without Supabase settings, the site runs in demo mode. The staff portal has sample tickets, training requests, flights, roster records, aircraft, and bookings; edits are only held in memory for the current page view.
+Without Supabase settings, the site runs in demo mode. The staff portal has sample tickets, training requests, flights, roster records, aircraft, and bookings. Demo submissions and edits are saved in this browser's local storage, not sent to Supabase; clear the browser's site data to remove them.
+
+## VATSIM VA Partner Policy
+
+The site now displays the official VATSIM VA Partner logo linked to vatsim.net, identifies `BBA` as the airline callsign ICAO, encourages network flying, and provides a visible privacy notice, consent checkbox, and full privacy policy. New Supabase accounts are rejected unless the signup includes consent; the accepted policy version and timestamp are stored separately from public profile data.
+
+The public flight board lists accepted PIREPs with callsign, origin/destination ICAOs, UTC flight date, aircraft type, and whether the flight was reported as flown on VATSIM. Account deletion removes profile and support data; accepted PIREPs are separated from the pilot profile, stripped of ACARS positions and free-text remarks, and retained for 12 months. Enable `pg_cron` in Supabase and schedule the cleanup function:
+
+```sql
+select cron.schedule(
+  'bba-expired-pirep-cleanup',
+  '0 3 * * *',
+  'select public.purge_expired_pireps();'
+);
+```
+
+The site cannot establish VAP eligibility by itself. The airline must meet the six-month operating-history requirement, the 50 VATSIM flights by 15 pilots in 90 days requirement, and the other program requirements; provide the `BBA` callsign ICAO list and maintain the active contact address in its VATSIM application. Review VATSIM's current brand guide before publishing the logo.
 
 ## Supabase setup
 
@@ -44,7 +60,7 @@ The API is an independent compatibility implementation based on the published St
 
 ## Publish with GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` deploys the site on pushes to `main`. Enable **Settings → Pages → Build and deployment → GitHub Actions** once. Custom domains additionally need DNS records and a `CNAME` file.
+The workflow in `.github/workflows/pages.yml` deploys the site on pushes to `main`. Enable **Settings → Pages → Build and deployment → GitHub Actions** once. For a custom domain, add the DNS records and `CNAME` file, then enable **Enforce HTTPS** in the Pages settings so all site traffic uses HTTPS.
 
 ## Current boundaries
 

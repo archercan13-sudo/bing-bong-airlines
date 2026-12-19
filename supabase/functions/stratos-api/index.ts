@@ -258,6 +258,8 @@ async function startFlight(userId: string, body: Record<string, unknown>) {
     callsign: (await getProfileForUserId(userId)).callsign,
     departure_icao: booking.departure_icao,
     arrival_icao: booking.arrival_icao,
+    flight_date: new Date().toISOString().slice(0, 10),
+    on_vatsim: body.on_vatsim === true,
     aircraft: booking.aircraft.name,
     simulator: String(body.simulator_version ?? ""),
     source: "stratos",
