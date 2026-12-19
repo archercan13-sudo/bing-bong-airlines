@@ -8,15 +8,15 @@
   <title>Bing Bong Airlines — Make the skies yours</title>
   <style>
     :root{--ink:#121e2b;--ink-2:#1b2b3a;--paper:#f5f2eb;--paper-2:#fffdf8;--line:#dedbd2;--muted:#75808a;--orange:#f28b50;--lime:#d8f278;--blue:#8eb9db;--green:#517a58;--shadow:0 18px 50px #12203312;--radius:18px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+    *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
     .top{background:var(--ink);color:#fff}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.04em;font-size:13px}.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:15px;letter-spacing:-.08em}.brand small{display:block;color:#aab8c5;font-size:10px;font-weight:600;letter-spacing:.14em;margin-top:1px}.nav{display:flex;align-items:center;gap:6px}.nav button{background:transparent;color:#bac5ce;border:0;border-radius:9px;padding:10px 12px;cursor:pointer;font-size:13px}.nav button:hover,.nav button.active{color:#fff;background:#ffffff13}.nav .nav-join{background:var(--lime);color:var(--ink);font-weight:800;margin-left:5px;padding-inline:16px}.nav .nav-join:hover{background:#e5ff9b;color:var(--ink)}
     .view{display:none}.view.active{display:block}.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;min-height:435px;padding:66px 0 54px}.hero:after{content:"";position:absolute;inset:auto -60px -220px auto;width:610px;height:500px;border:1px solid #ffffff16;border-radius:50%;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06,0 0 0 135px #ffffff04;pointer-events:none}.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:56px}.kicker{color:var(--lime);font-size:11px;font-weight:850;letter-spacing:.19em;text-transform:uppercase;display:flex;align-items:center;gap:9px}.kicker:before{content:"";width:23px;height:2px;background:currentColor}.hero h1{font-size:clamp(48px,7vw,82px);letter-spacing:-.075em;line-height:.98;margin:19px 0 17px;max-width:640px}.hero h1 em{font-family:Georgia,serif;font-weight:500;color:var(--lime);letter-spacing:-.065em}.hero-copy{color:#b4c1cc;max-width:510px;font-size:16px;line-height:1.75;margin:0 0 25px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:11px 16px;font-weight:750;font-size:13px;cursor:pointer;transition:transform .15s,background .15s}.btn:hover{transform:translateY(-1px)}.btn-lime{background:var(--lime);color:var(--ink)}.btn-light{border-color:#ffffff30;color:#fff;background:#ffffff08}.btn-dark{background:var(--ink);color:#fff}.btn-outline{border-color:var(--line);background:transparent;color:var(--ink)}.btn-small{padding:8px 11px;font-size:12px}.route-visual{position:relative;min-height:290px;display:grid;place-items:center}.route-card{position:absolute;inset:23px 4px 13px 15px;border:1px solid #ffffff20;border-radius:20px;background:linear-gradient(145deg,#26394a,#172431);overflow:hidden}.route-card:before,.route-card:after{content:"";position:absolute;border:1px solid #ffffff0f;border-radius:50%;width:310px;height:310px;left:40px;top:15px}.route-card:after{width:210px;height:210px;left:90px;top:65px}.route-label{position:absolute;top:22px;left:22px;font-size:10px;color:#aab8c5;letter-spacing:.15em;font-weight:800;z-index:1}.airport{position:absolute;z-index:2}.airport b{font-size:22px;letter-spacing:.08em}.airport small{display:block;color:#aab8c5;font-size:10px;letter-spacing:.08em}.airport-a{left:34px;bottom:40px}.airport-b{right:31px;top:73px}.flight-path{position:absolute;left:92px;top:75px;width:210px;height:140px;border-top:1px dashed #d8f278;transform:rotate(-25deg);border-radius:50%;z-index:1}.plane{position:absolute;top:112px;left:175px;z-index:3;transform:rotate(-22deg);color:var(--lime);font-size:25px}.route-caption{position:absolute;bottom:17px;right:20px;font-size:10px;color:#aab8c5;letter-spacing:.1em;z-index:2}
     .ticker{background:var(--lime);color:var(--ink);font-size:10px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.ticker-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:41px}.ticker span{white-space:nowrap}.ticker i{font-style:normal;opacity:.5}
     .section{padding:48px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:19px}.section-head h2{margin:0;font-size:27px;letter-spacing:-.045em}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.overview-grid{display:grid;grid-template-columns:1.45fr .8fr .8fr;gap:14px}.feature-card,.metric,.content-card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.feature-card{padding:23px;min-height:178px;display:flex;flex-direction:column;justify-content:space-between;background:#e8eef0}.feature-card h3{font-size:22px;letter-spacing:-.04em;margin:4px 0 7px}.feature-card p{color:#64717a;font-size:13px;margin:0;max-width:380px}.metric{padding:21px;min-height:178px;display:flex;flex-direction:column;justify-content:space-between}.metric-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.metric-icon{width:29px;height:29px;border-radius:9px;background:#eff3dc;display:grid;place-items:center;color:#50632a}.metric strong{font-size:42px;line-height:1;letter-spacing:-.07em}.metric small{font-size:12px;color:var(--muted)}
     .lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.content-card{padding:23px}.content-card h3{margin:0;font-size:17px;letter-spacing:-.03em}.card-sub{color:var(--muted);font-size:12px;margin:3px 0 17px}.route-row{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid var(--line)}.route-code{font-size:20px;font-weight:850;letter-spacing:.035em}.route-meta{font-size:10px;color:var(--muted);margin-top:1px}.route-line{height:1px;flex:1;background:var(--line);position:relative}.route-line:after{content:"✈";position:absolute;background:var(--paper-2);padding:0 5px;left:50%;top:-11px;color:var(--orange)}.arrow{color:var(--orange);font-size:17px}.quick-links{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick-link{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fffefa;display:flex;align-items:center;gap:10px;font-weight:750;font-size:12px}.quick-link:hover{border-color:#abb9c5}.quick-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:var(--ink);color:var(--lime);font-size:14px}
-    .page-heading{padding:42px 0 27px;background:var(--ink);color:#fff}.page-heading .kicker{font-size:10px}.page-heading h1{font-size:40px;letter-spacing:-.06em;margin:12px 0 4px}.page-heading p{color:#afbdc8;margin:0;font-size:14px}.page-body{padding:28px 0 60px}.two-col{display:grid;grid-template-columns:.86fr 1.14fr;gap:16px;align-items:start}.content-card h2{font-size:19px;letter-spacing:-.04em;margin:0 0 5px}.notice{border-radius:10px;background:#eef2e5;color:#59664c;padding:11px 12px;font-size:11px;line-height:1.55;margin:13px 0 17px}.form{display:grid;gap:12px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px}.field label{font-size:11px;font-weight:750;color:#59636c}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#fffefa;padding:10px 11px;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7495aa;box-shadow:0 0 0 3px #8eb9db30}.field textarea{min-height:100px;resize:vertical}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th{font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:850;padding:11px 9px;border-bottom:1px solid var(--line)}td{font-size:12px;padding:12px 9px;border-bottom:1px solid #eae7df;white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:34px 12px;font-size:12px;white-space:normal}.pill{display:inline-block;background:#eff3dc;color:#526337;border-radius:99px;padding:3px 8px;font-size:10px;font-weight:750}.ticket-item{padding:13px 0;border-bottom:1px solid var(--line)}.ticket-item:last-child{border-bottom:0}.ticket-title{font-size:13px;font-weight:800}.ticket-meta{font-size:10px;color:var(--muted);margin-top:3px}.ticket-body{color:#5d6871;font-size:11px;margin-top:7px;white-space:pre-wrap;overflow-wrap:anywhere}.integration{display:flex;align-items:center;justify-content:space-between;gap:13px;padding:14px;border:1px solid var(--line);border-radius:11px;margin-top:10px}.integration strong{font-size:12px}.integration small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.status{font-size:10px;color:#8a613c;background:#fbf0e2;padding:5px 8px;border-radius:99px;white-space:nowrap}
+    .page-heading{padding:42px 0 27px;background:var(--ink);color:#fff}.page-heading .kicker{font-size:10px}.page-heading h1{font-size:40px;letter-spacing:-.06em;margin:12px 0 4px}.page-heading p{color:#afbdc8;margin:0;font-size:14px}.page-body{padding:28px 0 60px}.two-col{display:grid;grid-template-columns:.86fr 1.14fr;gap:16px;align-items:start}.content-card h2{font-size:19px;letter-spacing:-.04em;margin:0 0 5px}.notice{border-radius:10px;background:#eef2e5;color:#59664c;padding:11px 12px;font-size:11px;line-height:1.55;margin:13px 0 17px}.form{display:grid;gap:12px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px}.field label{font-size:11px;font-weight:750;color:#59636c}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#fffefa;padding:10px 11px;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7495aa;box-shadow:0 0 0 3px #8eb9db30}.field textarea{min-height:100px;resize:vertical}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th{font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:850;padding:11px 9px;border-bottom:1px solid var(--line)}td{font-size:12px;padding:12px 9px;border-bottom:1px solid #eae7df;white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:34px 12px;font-size:12px;white-space:normal}.pill{display:inline-block;background:#eff3dc;color:#526337;border-radius:99px;padding:3px 8px;font-size:10px;font-weight:750}.ticket-item{padding:13px 0;border-bottom:1px solid var(--line)}.ticket-item:last-child{border-bottom:0}.ticket-title{font-size:13px;font-weight:800}.ticket-meta{font-size:10px;color:var(--muted);margin-top:3px}.ticket-body{color:#5d6871;font-size:11px;margin-top:7px;white-space:pre-wrap;overflow-wrap:anywhere}    .integration{display:flex;align-items:center;justify-content:space-between;gap:13px;padding:14px;border:1px solid var(--line);border-radius:11px;margin-top:10px}.integration strong{font-size:12px}.integration small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.status{font-size:10px;color:#8a613c;background:#fbf0e2;padding:5px 8px;border-radius:99px;white-space:nowrap}.staff-record{border-top:1px solid var(--line);padding:14px 0}.staff-record:first-child{border-top:0}.staff-record-title{font-size:12px;font-weight:800}.staff-record-meta{font-size:10px;color:var(--muted);margin:3px 0 8px}.staff-record .form{margin-top:9px}.staff-record textarea{min-height:62px}.staff-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.staff-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.staff-grid .content-card{min-width:0}.staff-grid .table-wrap{max-height:400px}.staff-grid td{white-space:normal;min-width:85px}.staff-grid input,.staff-grid select{min-width:100px;border:1px solid var(--line);border-radius:7px;padding:7px;background:#fffefa;color:var(--ink);font-size:11px}.staff-grid .btn{font-size:10px;padding:7px 9px}
     footer{background:var(--ink);color:#bac5ce;padding:22px 0;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center}.foot a{color:var(--lime);font-weight:750}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 15px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(max-width:850px){.hero-inner{grid-template-columns:1fr .8fr;gap:20px}.overview-grid{grid-template-columns:1fr 1fr}.feature-card{grid-column:span 2}.two-col{grid-template-columns:1fr}.route-visual{min-height:260px}.hero{padding:50px 0}.hero h1{font-size:60px}}
+    @media(max-width:850px){.hero-inner{grid-template-columns:1fr .8fr;gap:20px}.overview-grid{grid-template-columns:1fr 1fr}.feature-card{grid-column:span 2}.two-col{grid-template-columns:1fr}.route-visual{min-height:260px}.hero{padding:50px 0}.hero h1{font-size:60px}.staff-grid{grid-template-columns:1fr}}
     @media(max-width:620px){.wrap{width:min(100% - 30px,1180px)}.topbar{height:auto;min-height:70px;flex-wrap:wrap;padding:13px 0}.nav{width:100%;overflow:auto;justify-content:space-between}.nav button{padding:8px 9px;font-size:11px;white-space:nowrap}.nav .nav-join{margin:0}.hero{padding:42px 0 30px}.hero-inner{grid-template-columns:1fr}.hero h1{font-size:58px}.route-visual{min-height:250px;margin-top:2px}.route-card{inset:10px 0}.ticker-inner{overflow:hidden;justify-content:flex-start}.ticker span{font-size:9px}.section{padding:32px 0}.overview-grid{gap:9px}.feature-card{grid-column:span 2;min-height:160px;padding:18px}.metric{min-height:125px;padding:15px}.metric strong{font-size:34px}.metric-top{font-size:9px}.lower-grid{grid-template-columns:1fr}.section-head h2{font-size:23px}.page-heading{padding:32px 0 23px}.page-heading h1{font-size:34px}.content-card{padding:17px}.form-row{grid-template-columns:1fr}.foot{align-items:flex-start;flex-direction:column}.quick-links{grid-template-columns:1fr 1fr}}
   </style>
 </head>
@@ -31,6 +31,7 @@
         <button data-page="flights">Flight board</button>
         <button data-page="roster">Pilot roster</button>
         <button data-page="help">Help desk</button>
+        <button data-page="staff">Staff portal</button>
         <button class="nav-join" data-page="roster">Join the crew ↗</button>
       </nav>
     </div>
@@ -73,21 +74,69 @@
     <section class="view" id="roster">
       <div class="page-heading"><div class="wrap"><div class="kicker">Your people, your airline</div><h1>The crew roster.</h1><p>Come fly with us. All simulator experience levels welcome.</p></div></div>
       <div class="wrap page-body two-col">
-        <article class="content-card"><div class="eyebrow">First officer to captain</div><h2>Join Bing Bong Airlines</h2><p class="card-sub">Fill in the details and we’ll add you to this demo roster.</p><div class="notice">Preview site: this form saves on this device only. A shared, private roster needs a backend and account system.</div>
+        <article class="content-card"><div class="eyebrow">First officer to captain</div><h2>Join Bing Bong Airlines</h2><p class="card-sub">Send an application to join the crew.</p><div class="notice">Preview applications are local to this browser. The Supabase account and approval flow must be configured before real pilot sign-ups.</div>
           <form id="signup-form" class="form">
             <div class="field"><label for="pilot-name">Name</label><input id="pilot-name" name="name" required maxlength="60" placeholder="How should we know you?"></div>
+            <div id="signup-credentials" class="form-row"><div class="field"><label for="pilot-email">Email</label><input id="pilot-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="pilot-password">Create password</label><input id="pilot-password" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div></div>
             <div class="form-row"><div class="field"><label for="pilot-callsign">Callsign</label><input id="pilot-callsign" name="callsign" required maxlength="12" placeholder="BBA123"></div><div class="field"><label for="pilot-sim">Simulator</label><select id="pilot-sim" name="simulator" required><option value="">Choose your sim</option><option>X-Plane 11</option><option>X-Plane 12</option><option>Microsoft Flight Simulator</option><option>Multiple simulators</option></select></div></div>
             <button class="btn btn-dark" type="submit">Send my application ↗</button>
           </form>
         </article>
         <article class="content-card"><div class="eyebrow">The flight deck</div><h2>Our pilots <span class="pill" id="roster-count">0</span></h2><p class="card-sub">Every great flight starts with a crew.</p><div class="table-wrap"><table><thead><tr><th>Pilot</th><th>Callsign</th><th>Simulator</th></tr></thead><tbody id="roster-rows"></tbody></table></div></article>
       </div>
+      <div class="wrap page-body">
+        <div class="content-card">
+          <div class="eyebrow">Help keep the records right</div>
+          <h2>Report an incorrect roster entry or flight</h2>
+          <p class="card-sub">Tell staff what looks wrong so they can review and correct it.</p>
+          <form id="report-form" class="form">
+            <div class="form-row">
+              <div class="field"><label for="report-type">Record type</label><select id="report-type" name="type"><option value="flight">Flight log</option><option value="pilot">Pilot roster</option></select></div>
+              <div class="field"><label for="report-reference">Callsign or flight reference</label><input id="report-reference" name="reference" required maxlength="80" placeholder="BBA123 or KCLT → KBOS"></div>
+            </div>
+            <div class="field"><label for="report-details">What should staff check?</label><textarea id="report-details" name="details" required maxlength="1000" placeholder="Describe the incorrect information."></textarea></div>
+            <button class="btn btn-outline" type="submit">Send correction request ↗</button>
+          </form>
+          <div id="report-list" class="ticket-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="staff">
+      <div class="page-heading"><div class="wrap"><div class="kicker">Airline operations</div><h1>Staff flight desk.</h1><p>Review flights, roster applications, support tickets, training, and reported corrections.</p></div></div>
+      <div class="wrap page-body">
+        <article class="content-card">
+          <div class="eyebrow">Staff access</div>
+          <h2>Operations console</h2>
+          <p class="card-sub">Staff sign in with their approved airline account. Use the preview button to explore the layout with sample data.</p>
+          <form id="staff-login-form" class="form">
+            <div class="form-row"><div class="field"><label for="staff-email">Email</label><input id="staff-email" name="email" type="email" autocomplete="username" required placeholder="staff@example.com"></div><div class="field"><label for="staff-password">Password</label><input id="staff-password" name="password" type="password" autocomplete="current-password" required placeholder="Account password"></div></div>
+            <button class="btn btn-dark" type="submit">Sign in to staff console</button>
+            <div id="staff-auth-message" class="card-sub" role="status"></div>
+          </form>
+          <div class="notice">Preview only: changes here are local to this browser and reset when the page reloads. Do not enter real pilot or support information.</div>
+          <button id="open-staff-preview" class="btn btn-dark">Open interactive staff preview →</button>
+          <button id="close-staff-preview" class="btn btn-outline" hidden>Close preview</button>
+          <button id="staff-sign-out" class="btn btn-outline" hidden>Sign out</button>
+        </article>
+        <div id="staff-workspace" hidden>
+          <div class="section-head" style="margin-top:24px"><div><div class="eyebrow">Sample queue</div><h2>Operations dashboard</h2></div><span class="pill">DEMO DATA</span></div>
+          <div class="lower-grid">
+            <article class="content-card"><div class="eyebrow">Support &amp; training</div><h3>Open tickets</h3><div id="staff-tickets"></div></article>
+            <article class="content-card"><div class="eyebrow">Flight review</div><h3>Review &amp; correct flights</h3><div class="table-wrap"><table><thead><tr><th>Callsign / Route</th><th>Pilot</th><th>Aircraft</th><th>Review status</th></tr></thead><tbody id="staff-flights"></tbody></table></div></article>
+            <article class="content-card"><div class="eyebrow">Membership</div><h3>Review roster</h3><div class="table-wrap"><table><thead><tr><th>Pilot</th><th>Callsign</th><th>Simulator</th><th>Membership</th></tr></thead><tbody id="staff-roster"></tbody></table></div></article>
+            <article class="content-card"><div class="eyebrow">Corrections</div><h3>Reported data issues</h3><div id="staff-reports"></div></article>
+            <article class="content-card"><div class="eyebrow">Aircraft fleet</div><h3>Add an aircraft</h3><form id="aircraft-form" class="form"><div class="form-row"><div class="field"><label for="aircraft-icao">ICAO type</label><input id="aircraft-icao" name="icao" required maxlength="8" placeholder="B738"></div><div class="field"><label for="aircraft-registration">Registration</label><input id="aircraft-registration" name="registration" maxlength="12" placeholder="N123BB"></div></div><div class="field"><label for="aircraft-name">Aircraft name</label><input id="aircraft-name" name="name" required maxlength="80" placeholder="Boeing 737-800"></div><button class="btn btn-outline btn-small" type="submit">Add to fleet</button></form><div id="staff-aircraft"></div></article>
+            <article class="content-card"><div class="eyebrow">Stratos bookings</div><h3>Assign a flight to a pilot</h3><p class="card-sub">Stratos needs an assigned booking before it can start a flight.</p><form id="booking-form" class="form"><div class="form-row"><div class="field"><label for="booking-pilot">Pilot</label><select id="booking-pilot" name="pilot_id" required></select></div><div class="field"><label for="booking-number">Flight number</label><input id="booking-number" name="flight_number" required maxlength="12" placeholder="BBA101"></div></div><div class="form-row"><div class="field"><label for="booking-from">Departure ICAO</label><input id="booking-from" name="departure_icao" required minlength="4" maxlength="4" value="KCLT"></div><div class="field"><label for="booking-to">Arrival ICAO</label><input id="booking-to" name="arrival_icao" required minlength="4" maxlength="4" placeholder="KBOS"></div></div><div class="form-row"><div class="field"><label for="booking-aircraft">Aircraft</label><select id="booking-aircraft" name="aircraft_id" required></select></div><div class="field"><label for="booking-hours">Planned hours</label><input id="booking-hours" name="flight_time_hours" type="number" step="0.1" min="0.1" max="30" placeholder="2.1"></div></div><div class="field"><label for="booking-route">Route (optional)</label><input id="booking-route" name="route" maxlength="500" placeholder="DCT ..."></div><button class="btn btn-dark btn-small" type="submit">Create Stratos booking</button></form><div id="staff-bookings"></div></article>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="view" id="flights">
       <div class="page-heading"><div class="wrap"><div class="kicker">The flight board</div><h1>Every leg tells a story.</h1><p>Log your flights and see the routes our pilots are flying.</p></div></div>
       <div class="wrap page-body two-col">
-        <article class="content-card"><div class="eyebrow">After landing</div><h2>Log a flight</h2><p class="card-sub">Record your callsign, route, pilot, and aircraft.</p><div class="notice">This preview saves flight logs in the current browser. SimBrief/Stratos ACARS auto-import requires API access and a backend.</div>
+        <article class="content-card"><div class="eyebrow">After landing</div><h2>Log a flight</h2><p class="card-sub">Record your callsign, route, pilot, and aircraft.</p><div class="notice">Manual logs are preview-only here. The Stratos-compatible API and shared database are scaffolded, but need a Supabase project before they can accept real flights.</div>
           <form id="flight-form" class="form">
             <div class="form-row"><div class="field"><label for="flight-callsign">Callsign</label><input id="flight-callsign" name="callsign" required maxlength="12" placeholder="BBA123"></div><div class="field"><label for="flight-aircraft">Aircraft</label><input id="flight-aircraft" name="aircraft" required maxlength="50" placeholder="Boeing 737-800"></div></div>
             <div class="form-row"><div class="field"><label for="flight-from">Departure ICAO</label><input id="flight-from" name="from" required minlength="4" maxlength="4" placeholder="KCLT"></div><div class="field"><label for="flight-to">Arrival ICAO</label><input id="flight-to" name="to" required minlength="4" maxlength="4" placeholder="KBOS"></div></div>
@@ -96,14 +145,14 @@
             <button class="btn btn-dark" type="submit">Add to flight board ↗</button>
           </form>
         </article>
-        <article class="content-card"><div class="eyebrow">From the logbook</div><h2>Recent flights</h2><p class="card-sub">The latest legs logged by our pilots.</p><div class="table-wrap"><table><thead><tr><th>Route</th><th>Callsign</th><th>Pilot</th><th>Aircraft</th></tr></thead><tbody id="flight-rows"></tbody></table></div><div class="integration"><div><strong>SimBrief flight planning</strong><small>Build your dispatch before you fly.</small></div><a class="btn btn-outline btn-small" href="https://www.simbrief.com/system/dispatch.php" target="_blank" rel="noopener">Open SimBrief ↗</a></div><div class="integration"><div><strong>Stratos ACARS</strong><small>Live sync is not configured in this preview.</small></div><span class="status">SETUP NEEDED</span></div></article>
+        <article class="content-card"><div class="eyebrow">From the logbook</div><h2>Recent flights</h2><p class="card-sub">The latest legs logged by our pilots.</p><div class="table-wrap"><table><thead><tr><th>Route</th><th>Callsign</th><th>Pilot</th><th>Aircraft</th></tr></thead><tbody id="flight-rows"></tbody></table></div><div class="integration"><div><strong>SimBrief flight planning</strong><small>Build your dispatch before you fly.</small></div><a class="btn btn-outline btn-small" href="https://www.simbrief.com/system/dispatch.php" target="_blank" rel="noopener">Open SimBrief ↗</a></div><div class="integration"><div><strong>Stratos ACARS API</strong><small>Compatible endpoint is scaffolded; connect your Supabase project to activate it.</small></div><span class="status">CONFIG NEEDED</span></div></article>
       </div>
     </section>
 
     <section class="view" id="help">
       <div class="page-heading"><div class="wrap"><div class="kicker">We’ve got your six</div><h1>Training &amp; help desk.</h1><p>Ask a question, request training, or get pointed in the right direction.</p></div></div>
       <div class="wrap page-body two-col">
-        <article class="content-card"><div class="eyebrow">Talk to the team</div><h2>Open a ticket</h2><p class="card-sub">Choose training or general support.</p><div class="notice">Preview site: tickets are stored in this browser and are not delivered to staff. Connect a backend before using this for real support.</div>
+        <article class="content-card"><div class="eyebrow">Talk to the team</div><h2>Open a ticket</h2><p class="card-sub">Choose training or general support.</p><div class="notice">Preview tickets stay in this browser. Live ticket replies and staff access require the Supabase project to be configured.</div>
           <form id="ticket-form" class="form">
             <div class="field"><label for="ticket-name">Your name</label><input id="ticket-name" name="name" required maxlength="60" placeholder="Your name"></div>
             <div class="field"><label for="ticket-type">What do you need?</label><select id="ticket-type" name="type"><option>General support</option><option>Training request</option></select></div>
@@ -118,32 +167,828 @@
   </main>
   <footer><div class="wrap foot"><span>© <span id="year"></span> Bing Bong Airlines · Virtual airline based at KCLT</span><span>Flying on X-Plane &amp; MSFS · VATSIM partner · <a href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Come fly with us ↗</a></span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script>
-    const KEY='bba-site-preview-v1';
-    const emptyState={pilots:[],flights:[],tickets:[]};
-    function readState(){try{return {...emptyState,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return {...emptyState}}}
-    let state=readState();
-    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    function save(){try{localStorage.setItem(KEY,JSON.stringify(state));render()}catch{notify('Could not save in this browser. Check storage settings.')}}
-    let toastTimer;
-    function notify(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
-    function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
-    document.querySelectorAll('[data-page]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.page)));
-    document.querySelectorAll('[data-page-link]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();go(el.dataset.pageLink)}));
-    function render(){
-      document.getElementById('pilot-count').textContent=state.pilots.length;
-      document.getElementById('flight-count').textContent=state.flights.length;
-      document.getElementById('roster-count').textContent=state.pilots.length;
-      const open=state.tickets.filter(t=>t.status==='Open').length;
-      document.getElementById('ticket-count').textContent=`${open} open`;
-      document.getElementById('roster-rows').innerHTML=state.pilots.length?state.pilots.map(p=>`<tr><td>${esc(p.name)}</td><td><strong>${esc(p.callsign)}</strong></td><td>${esc(p.simulator)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">The roster is ready for its first pilot. That could be you.</td></tr>';
-      document.getElementById('flight-rows').innerHTML=state.flights.length?[...state.flights].reverse().map(f=>`<tr><td><strong>${esc(f.from)} → ${esc(f.to)}</strong></td><td>${esc(f.callsign)}</td><td>${esc(f.pilot)}</td><td>${esc(f.aircraft)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No flights logged yet. Be the first to add one.</td></tr>';
-      document.getElementById('ticket-list').innerHTML=state.tickets.length?[...state.tickets].reverse().map(t=>`<div class="ticket-item"><div class="ticket-title">${esc(t.subject)} <span class="pill">${esc(t.type)}</span></div><div class="ticket-meta">${esc(t.name)} · ${esc(t.status)}</div><div class="ticket-body">${esc(t.message)}</div></div>`).join(''):'<div class="empty">Nothing in the queue. Open a ticket if you need a hand.</div>';
+  <script src="supabase-config.js"></script>
+  <script type="module">
+    const KEY = 'bba-site-preview-v1';
+    const emptyState = { pilots: [], flights: [], tickets: [], reports: [] };
+    const config = window.BBA_SUPABASE_CONFIG || {};
+    let supabaseSdk = null;
+    let supabaseLoadError = null;
+    if (config.url && config.anonKey) {
+      try {
+        supabaseSdk = await import('https://esm.sh/@supabase/supabase-js@2');
+      } catch (error) {
+        supabaseLoadError = error;
+      }
     }
-    document.getElementById('signup-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const callsign=f.get('callsign').trim().toUpperCase();if(state.pilots.some(p=>p.callsign.toUpperCase()===callsign)){notify('That callsign is already on this roster.');return}state.pilots.push({name:f.get('name').trim(),callsign,simulator:f.get('simulator')});save();e.currentTarget.reset();notify('Welcome aboard! You are on this preview roster.')});
-    document.getElementById('flight-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const from=f.get('from').trim().toUpperCase(),to=f.get('to').trim().toUpperCase();if(!/^[A-Z]{4}$/.test(from)||!/^[A-Z]{4}$/.test(to)){notify('Enter a four-letter ICAO code for each airport.');return}state.flights.push({callsign:f.get('callsign').trim().toUpperCase(),aircraft:f.get('aircraft').trim(),from,to,pilot:f.get('pilot').trim(),simulator:f.get('simulator')});save();e.currentTarget.reset();notify('Flight added to this preview log.')});
-    document.getElementById('ticket-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);state.tickets.push({name:f.get('name').trim(),type:f.get('type'),subject:f.get('subject').trim(),message:f.get('message').trim(),status:'Open'});save();e.currentTarget.reset();notify('Ticket added to this browser preview.')});
-    document.getElementById('year').textContent=new Date().getFullYear();render();
+    const supabaseClient = supabaseSdk && config.url && config.anonKey
+      ? supabaseSdk.createClient(config.url, config.anonKey)
+      : null;
+    const sampleDesk = {
+      pilots: [
+        { id: 'pilot-1', name: 'Jordan Miles', callsign: 'BBA104', simulator: 'X-Plane 12', status: 'pending' },
+        { id: 'pilot-2', name: 'Casey Rivers', callsign: 'BBA208', simulator: 'Microsoft Flight Simulator', status: 'active' }
+      ],
+      aircraft: [
+        { id: 'aircraft-1', icao: 'B738', name: 'Boeing 737-800', registration: 'N123BB' }
+      ],
+      bookings: [],
+      flights: [
+        { id: 'flight-1', callsign: 'BBA208', pilot: 'Casey Rivers', from: 'KCLT', to: 'KBOS', aircraft: 'Boeing 737-800', status: 'needs_review' }
+      ],
+      tickets: [
+        { id: 'ticket-1', type: 'Support', name: 'Casey Rivers', subject: 'Callsign not showing in roster', status: 'open', message: 'I completed my application, but my callsign is not appearing yet.', reply: '' },
+        { id: 'ticket-2', type: 'Training', name: 'Jordan Miles', subject: 'Requesting VATSIM basics', status: 'in_progress', message: 'Could I schedule a short intro to radio calls and first-time VATSIM flying?', reply: 'Thanks! A staff member will follow up with some training times.' }
+      ],
+      reports: [
+        { id: 'report-1', kind: 'flight', reference: 'BBA208 · KCLT → KBOS', details: 'Please verify the aircraft type; I think this leg was flown in an A320.', status: 'open' }
+      ]
+    };
+
+    function readState() {
+      try { return { ...emptyState, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; }
+      catch { return { ...emptyState }; }
+    }
+    let state = readState();
+    let staffPreviewOpen = false;
+    let currentUser = null;
+    let currentProfile = null;
+    let liveStaff = false;
+    let remoteRoster = null;
+    let remoteFlights = null;
+    let remoteTickets = null;
+    const esc = value => String(value).replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+    let toastTimer;
+
+    function notify(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+        render();
+      } catch {
+        notify('Could not save in this browser. Check storage settings.');
+      }
+    }
+
+    function go(id) {
+      document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === id));
+      document.querySelectorAll('.nav [data-page]').forEach(button => button.classList.toggle('active', button.dataset.page === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-page]').forEach(element => element.addEventListener('click', () => go(element.dataset.page)));
+    document.querySelectorAll('[data-page-link]').forEach(element => element.addEventListener('click', event => {
+      event.preventDefault();
+      go(element.dataset.pageLink);
+    }));
+
+    function render() {
+      const visiblePilots = remoteRoster || state.pilots.filter(pilot => pilot.status !== 'pending' && pilot.status !== 'suspended');
+      const flights = remoteFlights || state.flights;
+      document.getElementById('pilot-count').textContent = visiblePilots.length;
+      document.getElementById('flight-count').textContent = flights.length;
+      document.getElementById('roster-count').textContent = visiblePilots.length;
+      const tickets = remoteTickets || state.tickets;
+      const openTickets = tickets.filter(ticket => !['resolved', 'closed'].includes(String(ticket.status).toLowerCase())).length;
+      document.getElementById('ticket-count').textContent = `${openTickets} open`;
+      document.getElementById('roster-rows').innerHTML = visiblePilots.length
+        ? visiblePilots.map(pilot => `<tr><td>${esc(pilot.name)}</td><td><strong>${esc(pilot.callsign)}</strong></td><td>${esc(pilot.simulator)}</td></tr>`).join('')
+        : '<tr><td colspan="3" class="empty">The roster is ready for its first approved pilot.</td></tr>';
+      document.getElementById('flight-rows').innerHTML = flights.length
+        ? [...flights].reverse().map(flight => `<tr><td><strong>${esc(flight.from || flight.departure_icao)} → ${esc(flight.to || flight.arrival_icao)}</strong></td><td>${esc(flight.callsign)}</td><td>${esc(flight.pilot || flight.full_name || 'Pilot')}</td><td>${esc(flight.aircraft)}</td></tr>`).join('')
+        : '<tr><td colspan="4" class="empty">No flights logged yet. Be the first to add one.</td></tr>';
+      document.getElementById('ticket-list').innerHTML = tickets.length
+        ? [...tickets].reverse().map(ticket => `<div class="ticket-item"><div class="ticket-title">${esc(ticket.subject)} <span class="pill">${esc(ticket.type || ticket.kind)}</span></div><div class="ticket-meta">${esc(ticket.name || currentProfile?.full_name || 'Pilot')} · ${esc(ticket.status)}</div><div class="ticket-body">${esc(ticket.message || '')}</div>${ticket.reply ? `<div class="ticket-body"><strong>Staff reply:</strong> ${esc(ticket.reply)}</div>` : ''}</div>`).join('')
+        : '<div class="empty">Nothing in the queue. Open a ticket if you need a hand.</div>';
+      document.getElementById('report-list').innerHTML = state.reports.length
+        ? state.reports.map(report => `<div class="ticket-item"><div class="ticket-title">${esc(report.kind)} · ${esc(report.reference)}</div><div class="ticket-meta">Status: ${esc(report.status)}</div><div class="ticket-body">${esc(report.details)}</div></div>`).join('')
+        : '';
+      if (staffPreviewOpen) renderStaffPreview();
+    }
+
+    function renderStaffPreview() {
+      const pilots = [...sampleDesk.pilots, ...state.pilots];
+      const flights = [...sampleDesk.flights, ...state.flights];
+      const tickets = [...sampleDesk.tickets, ...state.tickets.map(ticket => ({
+        ...ticket, id: `local-ticket-${ticket.id}`, reply: ticket.reply || ''
+      }))];
+      const reports = [...sampleDesk.reports, ...state.reports];
+
+      document.getElementById('staff-tickets').innerHTML = tickets.map(ticket => `
+        <div class="staff-record">
+          <div class="staff-record-title">${esc(ticket.subject)} <span class="pill">${esc(ticket.type)}</span></div>
+          <div class="staff-record-meta">${esc(ticket.name)} · ${esc(ticket.status)}</div>
+          <div class="ticket-body">${esc(ticket.message)}</div>
+          ${ticket.reply ? `<div class="ticket-body"><strong>Latest reply:</strong> ${esc(ticket.reply)}</div>` : ''}
+          <form class="form staff-reply" data-ticket-id="${esc(ticket.id)}">
+            <div class="field"><label>Staff response</label><textarea name="reply" required maxlength="1000" placeholder="Write a reply to the pilot"></textarea></div>
+            <div class="form-row">
+              <div class="field"><label>Ticket status</label><select name="status"><option value="open" ${ticket.status === 'open' ? 'selected' : ''}>Open</option><option value="in_progress" ${ticket.status === 'in_progress' ? 'selected' : ''}>In progress</option><option value="waiting_on_pilot" ${ticket.status === 'waiting_on_pilot' ? 'selected' : ''}>Waiting on pilot</option><option value="resolved" ${ticket.status === 'resolved' ? 'selected' : ''}>Resolved</option></select></div>
+              <div class="field"><label>&nbsp;</label><button class="btn btn-dark" type="submit">Reply &amp; update</button></div>
+            </div>
+          </form>
+        </div>`).join('');
+
+      document.getElementById('staff-flights').innerHTML = flights.map((flight, index) => `
+        <tr><td><input aria-label="Callsign" data-flight="${index}" data-field="callsign" value="${esc(flight.callsign)}"><input aria-label="Departure ICAO" data-flight="${index}" data-field="from" value="${esc(flight.from)}"><input aria-label="Arrival ICAO" data-flight="${index}" data-field="to" value="${esc(flight.to)}"></td>
+          <td>${esc(flight.pilot)}</td>
+          <td><input aria-label="Aircraft" data-flight="${index}" data-field="aircraft" value="${esc(flight.aircraft)}"></td>
+          <td><select aria-label="Review status" data-flight="${index}" data-field="status">
+            <option value="needs_review" ${flight.status === 'needs_review' ? 'selected' : ''}>Needs review</option>
+            <option value="accepted" ${flight.status === 'accepted' ? 'selected' : ''}>Accepted</option>
+            <option value="rejected" ${flight.status === 'rejected' ? 'selected' : ''}>Needs correction</option>
+          </select><button class="btn btn-outline btn-small" data-save-flight="${index}">Save</button></td></tr>`).join('');
+
+      document.getElementById('staff-roster').innerHTML = pilots.map((pilot, index) => `
+        <tr><td><input aria-label="Pilot name" data-pilot="${index}" data-field="name" value="${esc(pilot.name)}"></td>
+          <td><input aria-label="Callsign" data-pilot="${index}" data-field="callsign" value="${esc(pilot.callsign)}"></td>
+          <td><input aria-label="Simulator" data-pilot="${index}" data-field="simulator" value="${esc(pilot.simulator)}"></td>
+          <td><select aria-label="Membership status" data-pilot="${index}" data-field="status">
+            <option value="pending" ${pilot.status === 'pending' ? 'selected' : ''}>Pending</option>
+            <option value="active" ${pilot.status === 'active' ? 'selected' : ''}>Active</option>
+            <option value="suspended" ${pilot.status === 'suspended' ? 'selected' : ''}>Suspended</option>
+          </select><button class="btn btn-outline btn-small" data-save-pilot="${index}">Save</button></td></tr>`).join('');
+
+      document.getElementById('staff-reports').innerHTML = reports.map((report, index) => `
+        <div class="staff-record">
+          <div class="staff-record-title">${esc(report.kind || report.type)} · ${esc(report.reference)}</div>
+          <div class="staff-record-meta">Status: ${esc(report.status || 'open')}</div>
+          <div class="ticket-body">${esc(report.details)}</div>
+          <button class="btn btn-outline btn-small" data-resolve-report="${index}">Mark reviewed</button>
+        </div>`).join('');
+      const activePilots = pilots.filter(pilot => pilot.status === 'active');
+      document.getElementById('booking-pilot').innerHTML = activePilots.length
+        ? activePilots.map(pilot => `<option value="${esc(pilot.id)}">${esc(pilot.callsign)} · ${esc(pilot.name)}</option>`).join('')
+        : '<option value="">No active pilots</option>';
+      document.getElementById('booking-aircraft').innerHTML = sampleDesk.aircraft.length
+        ? sampleDesk.aircraft.map(aircraft => `<option value="${esc(aircraft.id)}">${esc(aircraft.icao)} · ${esc(aircraft.name)}</option>`).join('')
+        : '<option value="">Add an aircraft first</option>';
+      document.getElementById('staff-aircraft').innerHTML = sampleDesk.aircraft.map(aircraft =>
+        `<div class="staff-record-meta">${esc(aircraft.icao)} · ${esc(aircraft.name)} · ${esc(aircraft.registration)}</div>`).join('') || '<div class="empty">No aircraft added.</div>';
+      document.getElementById('staff-bookings').innerHTML = sampleDesk.bookings.map(booking =>
+        `<div class="staff-record-meta">${esc(booking.flight_number)} · ${esc(booking.callsign)} · ${esc(booking.departure_icao)} → ${esc(booking.arrival_icao)} · ${esc(booking.aircraft_name)}</div>`).join('') || '<div class="staff-record-meta">No bookings assigned yet.</div>';
+    }
+
+    async function loadPublicData() {
+      if (!supabaseClient) return;
+      const [rosterResult, flightsResult] = await Promise.all([
+        supabaseClient.from('profiles')
+          .select('user_id, full_name, callsign, simulator')
+          .eq('status', 'active')
+          .order('full_name'),
+        supabaseClient.from('flight_logs')
+          .select('id, callsign, departure_icao, arrival_icao, aircraft, profiles!flight_logs_pilot_id_fkey(full_name)')
+          .eq('status', 'accepted')
+          .order('created_at', { ascending: false })
+          .limit(30)
+      ]);
+      if (rosterResult.error) throw rosterResult.error;
+      if (flightsResult.error) throw flightsResult.error;
+      remoteRoster = rosterResult.data.map(profile => ({ ...profile, name: profile.full_name }));
+      remoteFlights = flightsResult.data.map(flight => ({
+        ...flight,
+        from: flight.departure_icao,
+        to: flight.arrival_icao,
+        pilot: flight.profiles?.full_name || 'Pilot'
+      }));
+      render();
+    }
+
+    async function renderStaffLive() {
+      if (!supabaseClient || !currentUser || !liveStaff) return;
+      const workspace = document.getElementById('staff-workspace');
+      workspace.hidden = false;
+      document.getElementById('close-staff-preview').hidden = true;
+      document.getElementById('open-staff-preview').hidden = true;
+      document.querySelector('#staff-workspace .section-head h2').textContent = 'Live operations dashboard';
+
+      const results = await Promise.all([
+        supabaseClient.from('support_tickets')
+          .select('id, pilot_id, kind, subject, status, created_at')
+          .order('updated_at', { ascending: false }).limit(50),
+        supabaseClient.from('profiles')
+          .select('user_id, full_name, callsign, simulator, status, role')
+          .order('created_at', { ascending: false }).limit(100),
+        supabaseClient.from('flight_logs')
+          .select('id, pilot_id, callsign, departure_icao, arrival_icao, aircraft, status, created_at')
+          .order('created_at', { ascending: false }).limit(50),
+        supabaseClient.from('issue_reports')
+          .select('id, target_type, reference, details, status, created_at')
+          .order('created_at', { ascending: false }).limit(50),
+        supabaseClient.from('aircraft')
+          .select('id, icao, name, registration, minimum_rank')
+          .eq('active', true).order('icao'),
+        supabaseClient.from('bookings')
+          .select('id, pilot_id, flight_number, departure_icao, arrival_icao, status, aircraft_id, aircraft(name), profiles(full_name, callsign)')
+          .order('created_at', { ascending: false }).limit(50)
+      ]);
+      const [ticketResult, rosterResult, flightResult, reportResult, aircraftResult, bookingResult] = results;
+      for (const result of results) if (result.error) throw result.error;
+      const tickets = ticketResult.data;
+      const ticketIds = tickets.map(ticket => ticket.id);
+      const messagesResult = ticketIds.length
+        ? await supabaseClient.from('ticket_messages').select('ticket_id, author_id, body, created_at').in('ticket_id', ticketIds).order('created_at')
+        : { data: [], error: null };
+      if (messagesResult.error) throw messagesResult.error;
+
+      const users = new Map(rosterResult.data.map(profile => [profile.user_id, profile]));
+      const messagesByTicket = new Map();
+      for (const message of messagesResult.data) {
+        const messages = messagesByTicket.get(message.ticket_id) || [];
+        messages.push(message);
+        messagesByTicket.set(message.ticket_id, messages);
+      }
+
+      document.getElementById('staff-tickets').innerHTML = tickets.length ? tickets.map(ticket => `
+        <div class="staff-record">
+          <div class="staff-record-title">${esc(ticket.subject)} <span class="pill">${esc(ticket.kind)}</span></div>
+          <div class="staff-record-meta">${esc(users.get(ticket.pilot_id)?.full_name || 'Pilot')} · ${esc(ticket.status)}</div>
+          ${(messagesByTicket.get(ticket.id) || []).map(message => `<div class="ticket-body"><strong>${esc(users.get(message.author_id)?.full_name || 'Staff')}:</strong> ${esc(message.body)}</div>`).join('')}
+          <form class="form staff-live-reply" data-ticket-id="${esc(ticket.id)}">
+            <div class="field"><label>Staff response</label><textarea name="reply" required maxlength="4000" placeholder="Write a reply to the pilot"></textarea></div>
+            <div class="form-row"><div class="field"><label>Ticket status</label><select name="status"><option value="open" ${ticket.status === 'open' ? 'selected' : ''}>Open</option><option value="in_progress" ${ticket.status === 'in_progress' ? 'selected' : ''}>In progress</option><option value="waiting_on_pilot" ${ticket.status === 'waiting_on_pilot' ? 'selected' : ''}>Waiting on pilot</option><option value="resolved" ${ticket.status === 'resolved' ? 'selected' : ''}>Resolved</option><option value="closed" ${ticket.status === 'closed' ? 'selected' : ''}>Closed</option></select></div><div class="field"><label>&nbsp;</label><button class="btn btn-dark" type="submit">Reply &amp; update</button></div></div>
+          </form>
+        </div>`).join('') : '<div class="empty">No support or training tickets yet.</div>';
+
+      const reviewFlights = flightResult.data.filter(flight => ['submitted', 'needs_review'].includes(flight.status));
+      document.getElementById('staff-flights').innerHTML = reviewFlights.length ? reviewFlights.map(flight => `
+        <tr><td><input aria-label="Callsign" data-live-flight="${esc(flight.id)}" data-field="callsign" value="${esc(flight.callsign)}"><input aria-label="Departure ICAO" data-live-flight="${esc(flight.id)}" data-field="departure_icao" value="${esc(flight.departure_icao)}"><input aria-label="Arrival ICAO" data-live-flight="${esc(flight.id)}" data-field="arrival_icao" value="${esc(flight.arrival_icao)}"></td>
+          <td>${esc(users.get(flight.pilot_id)?.full_name || 'Pilot')}</td>
+          <td><input aria-label="Aircraft" data-live-flight="${esc(flight.id)}" data-field="aircraft" value="${esc(flight.aircraft)}"></td>
+          <td><select aria-label="Review status" data-live-flight="${esc(flight.id)}" data-field="status"><option value="needs_review" ${flight.status === 'needs_review' ? 'selected' : ''}>Needs review</option><option value="accepted">Accepted</option><option value="rejected">Needs correction</option></select><button class="btn btn-outline btn-small" data-live-save-flight="${esc(flight.id)}">Save</button></td></tr>`).join('')
+        : '<tr><td colspan="4" class="empty">No flights need review.</td></tr>';
+
+      document.getElementById('staff-roster').innerHTML = rosterResult.data.length ? rosterResult.data.map(profile => `
+        <tr><td><input aria-label="Pilot name" data-live-pilot="${esc(profile.user_id)}" data-field="full_name" value="${esc(profile.full_name)}"></td>
+          <td><input aria-label="Callsign" data-live-pilot="${esc(profile.user_id)}" data-field="callsign" value="${esc(profile.callsign)}"></td>
+          <td><input aria-label="Simulator" data-live-pilot="${esc(profile.user_id)}" data-field="simulator" value="${esc(profile.simulator)}"></td>
+          <td><select aria-label="Membership status" data-live-pilot="${esc(profile.user_id)}" data-field="status"><option value="pending" ${profile.status === 'pending' ? 'selected' : ''}>Pending</option><option value="active" ${profile.status === 'active' ? 'selected' : ''}>Active</option><option value="suspended" ${profile.status === 'suspended' ? 'selected' : ''}>Suspended</option></select><button class="btn btn-outline btn-small" data-live-save-pilot="${esc(profile.user_id)}">Save</button></td></tr>`).join('')
+        : '<tr><td colspan="4" class="empty">No pilot applications yet.</td></tr>';
+
+      const openReports = reportResult.data.filter(report => !['resolved', 'dismissed'].includes(report.status));
+      document.getElementById('staff-reports').innerHTML = openReports.length ? openReports.map(report => `
+        <div class="staff-record"><div class="staff-record-title">${esc(report.target_type)} · ${esc(report.reference)}</div><div class="staff-record-meta">${esc(report.status)}</div><div class="ticket-body">${esc(report.details)}</div><button class="btn btn-outline btn-small" data-live-resolve-report="${esc(report.id)}">Mark resolved</button></div>`).join('')
+        : '<div class="empty">No open correction reports.</div>';
+
+      const activePilots = rosterResult.data.filter(profile => profile.status === 'active');
+      document.getElementById('booking-pilot').innerHTML = activePilots.length
+        ? activePilots.map(profile => `<option value="${esc(profile.user_id)}">${esc(profile.callsign)} · ${esc(profile.full_name)}</option>`).join('')
+        : '<option value="">No active pilots</option>';
+      document.getElementById('booking-aircraft').innerHTML = aircraftResult.data.length
+        ? aircraftResult.data.map(aircraft => `<option value="${esc(aircraft.id)}">${esc(aircraft.icao)} · ${esc(aircraft.name)}</option>`).join('')
+        : '<option value="">Add an aircraft first</option>';
+      document.getElementById('staff-aircraft').innerHTML = aircraftResult.data.map(aircraft =>
+        `<div class="staff-record-meta">${esc(aircraft.icao)} · ${esc(aircraft.name)} · ${esc(aircraft.registration || 'No registration')}</div>`).join('')
+        || '<div class="empty">Add your fleet aircraft before creating bookings.</div>';
+      document.getElementById('staff-bookings').innerHTML = bookingResult.data.map(booking =>
+        `<div class="staff-record-meta">${esc(booking.flight_number)} · ${esc(booking.profiles?.callsign || 'Pilot')} · ${esc(booking.departure_icao)} → ${esc(booking.arrival_icao)} · ${esc(booking.aircraft?.name || 'Aircraft missing')} · ${esc(booking.status)}</div>`).join('')
+        || '<div class="staff-record-meta">No Stratos bookings assigned.</div>';
+    }
+
+    async function refreshLiveData() {
+      try {
+        await loadPublicData();
+        await loadPilotTickets();
+        if (liveStaff) await renderStaffLive();
+      } catch (error) {
+        notify(error instanceof Error ? error.message : 'Could not load airline data.');
+      }
+    }
+
+    async function loadPilotTickets() {
+      if (!supabaseClient || !currentUser || currentProfile?.status !== 'active') {
+        remoteTickets = null;
+        return;
+      }
+      const { data: tickets, error } = await supabaseClient.from('support_tickets')
+        .select('id, kind, subject, status, created_at')
+        .eq('pilot_id', currentUser.id)
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      if (!tickets.length) {
+        remoteTickets = [];
+        render();
+        return;
+      }
+      const { data: messages, error: messageError } = await supabaseClient.from('ticket_messages')
+        .select('ticket_id, author_id, body, created_at')
+        .in('ticket_id', tickets.map(ticket => ticket.id))
+        .order('created_at');
+      if (messageError) throw messageError;
+      remoteTickets = tickets.map(ticket => {
+        const thread = messages.filter(message => message.ticket_id === ticket.id);
+        const firstMessage = thread[0];
+        const latestStaffReply = [...thread].reverse().find(message => message.author_id !== currentUser.id);
+        return {
+          ...ticket,
+          name: currentProfile.full_name,
+          type: ticket.kind === 'training' ? 'Training' : 'Support',
+          message: firstMessage?.body || '',
+          reply: latestStaffReply?.body || ''
+        };
+      });
+      render();
+    }
+
+    document.getElementById('staff-login-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const message = document.getElementById('staff-auth-message');
+      if (!supabaseClient) {
+        message.textContent = 'Live login is not configured in this preview. Use the sample staff console below.';
+        form.reset();
+        return;
+      }
+      const values = new FormData(form);
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: values.get('email').trim(),
+          password: values.get('password')
+        });
+        if (error) throw error;
+        const profileResult = await supabaseClient.from('profiles')
+          .select('user_id, full_name, callsign, simulator, role, status')
+          .eq('user_id', data.user.id).single();
+        if (profileResult.error) throw profileResult.error;
+        if (profileResult.data.status !== 'active') throw new Error('Your account is awaiting staff approval or is suspended.');
+        currentUser = data.user;
+        currentProfile = profileResult.data;
+        liveStaff = ['staff', 'admin'].includes(currentProfile.role);
+        document.getElementById('staff-sign-out').hidden = false;
+        message.textContent = `Signed in as ${currentProfile.callsign} (${currentProfile.role}).`;
+        if (liveStaff) {
+          staffPreviewOpen = false;
+          await renderStaffLive();
+          notify('Staff console connected to the shared airline database.');
+        } else {
+          notify('Pilot account connected. Staff-only tools are not available to pilot accounts.');
+        }
+        await refreshLiveData();
+      } catch (error) {
+        await supabaseClient.auth.signOut();
+        message.textContent = error instanceof Error ? error.message : 'Sign-in failed.';
+      }
+    });
+
+    document.getElementById('staff-sign-out').addEventListener('click', async () => {
+      if (supabaseClient) {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) {
+          notify(error.message);
+          return;
+        }
+      }
+      currentUser = null;
+      currentProfile = null;
+      liveStaff = false;
+      document.getElementById('staff-workspace').hidden = true;
+      document.getElementById('staff-sign-out').hidden = true;
+      document.getElementById('open-staff-preview').hidden = false;
+      document.getElementById('staff-auth-message').textContent = 'Signed out.';
+    });
+
+    async function restoreSession() {
+      if (!supabaseClient) {
+        document.getElementById('signup-credentials').hidden = true;
+        document.querySelectorAll('#signup-credentials input').forEach(input => input.required = false);
+        document.getElementById('staff-login-form').hidden = true;
+        document.getElementById('staff-auth-message').textContent = supabaseLoadError
+          ? 'Could not load the Supabase client. Check the browser connection and try again.'
+          : 'Live sign-in is unavailable until Supabase is configured.';
+        return;
+      }
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) throw error;
+      if (!data.session) return;
+      currentUser = data.session.user;
+      const profileResult = await supabaseClient.from('profiles')
+        .select('user_id, full_name, callsign, simulator, role, status')
+        .eq('user_id', currentUser.id).single();
+      if (profileResult.error) throw profileResult.error;
+      currentProfile = profileResult.data;
+      document.getElementById('staff-sign-out').hidden = false;
+      document.getElementById('staff-auth-message').textContent = `Signed in as ${currentProfile.callsign} (${currentProfile.role}).`;
+      if (currentProfile.status === 'active' && ['staff', 'admin'].includes(currentProfile.role)) {
+        liveStaff = true;
+        await renderStaffLive();
+      }
+    }
+
+    document.getElementById('open-staff-preview').addEventListener('click', () => {
+      staffPreviewOpen = true;
+      document.getElementById('staff-workspace').hidden = false;
+      document.getElementById('open-staff-preview').hidden = true;
+      document.getElementById('close-staff-preview').hidden = false;
+      render();
+      notify('Interactive demo console opened. Sample records are not real airline data.');
+    });
+    document.getElementById('close-staff-preview').addEventListener('click', () => {
+      staffPreviewOpen = false;
+      document.getElementById('staff-workspace').hidden = true;
+      document.getElementById('open-staff-preview').hidden = false;
+      document.getElementById('close-staff-preview').hidden = true;
+    });
+
+    document.getElementById('staff-workspace').addEventListener('submit', async event => {
+      const liveForm = event.target.closest('.staff-live-reply');
+      if (liveForm) {
+        event.preventDefault();
+        if (!currentUser || !liveStaff) return;
+        const values = new FormData(liveForm);
+        const { error: messageError } = await supabaseClient.from('ticket_messages').insert({
+          ticket_id: liveForm.dataset.ticketId,
+          author_id: currentUser.id,
+          body: values.get('reply').trim()
+        });
+        if (messageError) {
+          notify(messageError.message);
+          return;
+        }
+        const { error: updateError } = await supabaseClient.from('support_tickets')
+          .update({ status: values.get('status'), assigned_to: currentUser.id })
+          .eq('id', liveForm.dataset.ticketId);
+        if (updateError) {
+          notify(updateError.message);
+          return;
+        }
+        await renderStaffLive();
+        notify('Reply saved and ticket updated.');
+        return;
+      }
+
+      const form = event.target.closest('.staff-reply');
+      if (!form) return;
+      event.preventDefault();
+      const ticket = [...sampleDesk.tickets, ...state.tickets].find(item =>
+        String(item.id) === form.dataset.ticketId || `local-ticket-${item.id}` === form.dataset.ticketId);
+      if (ticket) {
+        const values = new FormData(form);
+        ticket.reply = values.get('reply').trim();
+        ticket.status = values.get('status');
+        render();
+        notify('Demo reply saved. It was not sent to a pilot.');
+      }
+    });
+
+    document.getElementById('staff-workspace').addEventListener('click', async event => {
+      const liveFlightButton = event.target.closest('[data-live-save-flight]');
+      if (liveFlightButton && currentUser && liveStaff) {
+        const flightId = liveFlightButton.dataset.liveSaveFlight;
+        const patch = {};
+        document.querySelectorAll(`[data-live-flight="${flightId}"]`).forEach(input => {
+          patch[input.dataset.field] = input.value;
+        });
+        const { error } = await supabaseClient.from('flight_logs').update(patch).eq('id', flightId);
+        if (error) {
+          notify(error.message);
+          return;
+        }
+        await refreshLiveData();
+        notify('Flight record corrected.');
+        return;
+      }
+
+      const livePilotButton = event.target.closest('[data-live-save-pilot]');
+      if (livePilotButton && currentUser && liveStaff) {
+        const pilotId = livePilotButton.dataset.liveSavePilot;
+        const patch = {};
+        document.querySelectorAll(`[data-live-pilot="${pilotId}"]`).forEach(input => {
+          patch[input.dataset.field] = input.value;
+        });
+        const { error } = await supabaseClient.rpc('staff_update_profile', {
+          p_user_id: pilotId,
+          p_full_name: patch.full_name,
+          p_callsign: patch.callsign,
+          p_simulator: patch.simulator,
+          p_status: patch.status
+        });
+        if (error) {
+          notify(error.message);
+          return;
+        }
+        await refreshLiveData();
+        notify('Roster record updated.');
+        return;
+      }
+
+      const liveReportButton = event.target.closest('[data-live-resolve-report]');
+      if (liveReportButton && currentUser && liveStaff) {
+        const { error } = await supabaseClient.from('issue_reports')
+          .update({ status: 'resolved', reviewed_by: currentUser.id })
+          .eq('id', liveReportButton.dataset.liveResolveReport);
+        if (error) {
+          notify(error.message);
+          return;
+        }
+        await renderStaffLive();
+        notify('Correction report marked resolved.');
+        return;
+      }
+
+      const flightButton = event.target.closest('[data-save-flight]');
+      if (flightButton) {
+        const index = Number(flightButton.dataset.saveFlight);
+        const flights = [...sampleDesk.flights, ...state.flights];
+        const flight = flights[index];
+        if (!flight) return;
+        document.querySelectorAll(`[data-flight="${index}"]`).forEach(input => flight[input.dataset.field] = input.value);
+        render();
+        notify('Flight correction saved in the demo console.');
+      }
+      const pilotButton = event.target.closest('[data-save-pilot]');
+      if (pilotButton) {
+        const index = Number(pilotButton.dataset.savePilot);
+        const pilots = [...sampleDesk.pilots, ...state.pilots];
+        const pilot = pilots[index];
+        if (!pilot) return;
+        document.querySelectorAll(`[data-pilot="${index}"]`).forEach(input => pilot[input.dataset.field] = input.value);
+        render();
+        notify('Roster correction saved in the demo console.');
+      }
+      const reportButton = event.target.closest('[data-resolve-report]');
+      if (reportButton) {
+        const index = Number(reportButton.dataset.resolveReport);
+        const reports = [...sampleDesk.reports, ...state.reports];
+        if (reports[index]) reports[index].status = 'reviewed';
+        render();
+        notify('Correction marked reviewed in the demo console.');
+      }
+    });
+
+    document.getElementById('signup-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const signupForm = event.currentTarget;
+      const form = new FormData(event.currentTarget);
+      const callsign = form.get('callsign').trim().toUpperCase();
+      if (supabaseClient) {
+        try {
+          const { error } = await supabaseClient.auth.signUp({
+            email: form.get('email').trim(),
+            password: form.get('password'),
+            options: { data: { full_name: form.get('name').trim(), callsign, simulator: form.get('simulator') } }
+          });
+          if (error) throw error;
+          signupForm.reset();
+          notify('Application created. Verify your email, then wait for staff approval.');
+        } catch (error) {
+          notify(error instanceof Error ? error.message : 'Could not submit the application.');
+        }
+        return;
+      }
+      if (state.pilots.some(pilot => pilot.callsign.toUpperCase() === callsign)) {
+        notify('That callsign is already on this roster.');
+        return;
+      }
+      state.pilots.push({
+        id: `pilot-${Date.now()}`,
+        name: form.get('name').trim(),
+        callsign,
+        simulator: form.get('simulator'),
+        status: 'pending'
+      });
+      save();
+      event.currentTarget.reset();
+      notify('Application submitted to the preview queue for staff review.');
+    });
+
+    document.getElementById('flight-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const flightForm = event.currentTarget;
+      const form = new FormData(event.currentTarget);
+      const from = form.get('from').trim().toUpperCase();
+      const to = form.get('to').trim().toUpperCase();
+      if (!/^[A-Z]{4}$/.test(from) || !/^[A-Z]{4}$/.test(to)) {
+        notify('Enter a four-letter ICAO code for each airport.');
+        return;
+      }
+      if (supabaseClient) {
+        if (!currentUser || currentProfile?.status !== 'active') {
+          notify('Sign in with an approved pilot account before logging a flight.');
+          go('staff');
+          return;
+        }
+        const { error } = await supabaseClient.from('flight_logs').insert({
+          pilot_id: currentUser.id,
+          callsign: currentProfile.callsign,
+          aircraft: form.get('aircraft').trim(),
+          departure_icao: from,
+          arrival_icao: to,
+          simulator: form.get('simulator'),
+          source: 'manual',
+          status: 'submitted'
+        });
+        if (error) {
+          notify(error.message);
+          return;
+        }
+        flightForm.reset();
+        await refreshLiveData();
+        notify('Flight submitted for staff review.');
+        return;
+      }
+      state.flights.push({
+        id: `flight-${Date.now()}`,
+        callsign: form.get('callsign').trim().toUpperCase(),
+        aircraft: form.get('aircraft').trim(),
+        from,
+        to,
+        pilot: form.get('pilot').trim(),
+        simulator: form.get('simulator'),
+        status: 'needs_review'
+      });
+      save();
+      event.currentTarget.reset();
+      notify('Flight added to the preview review queue.');
+    });
+
+    document.getElementById('ticket-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const ticketForm = event.currentTarget;
+      const form = new FormData(event.currentTarget);
+      if (supabaseClient) {
+        if (!currentUser || currentProfile?.status !== 'active') {
+          notify('Sign in with an approved pilot account before opening a ticket.');
+          go('staff');
+          return;
+        }
+        const { data: ticket, error: ticketError } = await supabaseClient.from('support_tickets')
+          .insert({
+            pilot_id: currentUser.id,
+            kind: form.get('type') === 'Training request' ? 'training' : 'support',
+            subject: form.get('subject').trim()
+          })
+          .select('id').single();
+        if (ticketError) {
+          notify(ticketError.message);
+          return;
+        }
+        const { error: messageError } = await supabaseClient.from('ticket_messages').insert({
+          ticket_id: ticket.id,
+          author_id: currentUser.id,
+          body: form.get('message').trim()
+        });
+        if (messageError) {
+          notify(`Ticket created, but its message could not be saved: ${messageError.message}`);
+          return;
+        }
+        ticketForm.reset();
+        await refreshLiveData();
+        notify('Ticket sent to staff.');
+        return;
+      }
+      state.tickets.push({
+        id: `ticket-${Date.now()}`,
+        name: form.get('name').trim(),
+        type: form.get('type'),
+        subject: form.get('subject').trim(),
+        message: form.get('message').trim(),
+        status: 'open',
+        reply: ''
+      });
+      save();
+      event.currentTarget.reset();
+      notify('Ticket added to the preview staff queue.');
+    });
+
+    document.getElementById('report-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const reportForm = event.currentTarget;
+      const form = new FormData(event.currentTarget);
+      if (supabaseClient) {
+        if (!currentUser || currentProfile?.status !== 'active') {
+          notify('Sign in with an approved pilot account before reporting a data issue.');
+          go('staff');
+          return;
+        }
+        const { error } = await supabaseClient.from('issue_reports').insert({
+          reporter_id: currentUser.id,
+          target_type: form.get('type'),
+          reference: form.get('reference').trim(),
+          details: form.get('details').trim()
+        });
+        if (error) {
+          notify(error.message);
+          return;
+        }
+        reportForm.reset();
+        notify('Correction request sent to staff.');
+        return;
+      }
+      state.reports.push({
+        id: `report-${Date.now()}`,
+        kind: form.get('type'),
+        reference: form.get('reference').trim(),
+        details: form.get('details').trim(),
+        status: 'open'
+      });
+      save();
+      event.currentTarget.reset();
+      notify('Correction request added to the preview staff queue.');
+    });
+
+    document.getElementById('aircraft-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const aircraftForm = event.currentTarget;
+      const values = new FormData(aircraftForm);
+      if (liveStaff) {
+        const { error } = await supabaseClient.from('aircraft').insert({
+          icao: values.get('icao').trim().toUpperCase(),
+          name: values.get('name').trim(),
+          registration: values.get('registration').trim() || null
+        });
+        if (error) {
+          notify(error.message);
+          return;
+        }
+        aircraftForm.reset();
+        await renderStaffLive();
+        notify('Aircraft added to the shared fleet.');
+        return;
+      }
+      if (!staffPreviewOpen) {
+        notify('Open the staff preview before editing the sample fleet.');
+        return;
+      }
+      sampleDesk.aircraft.push({
+        id: `demo-aircraft-${Date.now()}`,
+        icao: values.get('icao').trim().toUpperCase(),
+        name: values.get('name').trim(),
+        registration: values.get('registration').trim() || 'Unregistered'
+      });
+      aircraftForm.reset();
+      renderStaffPreview();
+      notify('Aircraft added to the sample fleet.');
+    });
+
+    document.getElementById('booking-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const bookingForm = event.currentTarget;
+      const values = new FormData(bookingForm);
+      const departure = values.get('departure_icao').trim().toUpperCase();
+      const arrival = values.get('arrival_icao').trim().toUpperCase();
+      if (!/^[A-Z]{4}$/.test(departure) || !/^[A-Z]{4}$/.test(arrival)) {
+        notify('Enter a four-letter ICAO code for each airport.');
+        return;
+      }
+      if (liveStaff) {
+        const hours = Number(values.get('flight_time_hours'));
+        const { error } = await supabaseClient.from('bookings').insert({
+          pilot_id: values.get('pilot_id'),
+          flight_number: values.get('flight_number').trim().toUpperCase(),
+          departure_icao: departure,
+          arrival_icao: arrival,
+          aircraft_id: Number(values.get('aircraft_id')),
+          route: values.get('route').trim(),
+          flight_time_hours: Number.isFinite(hours) && hours > 0 ? hours : null
+        });
+        if (error) {
+          notify(error.message);
+          return;
+        }
+        bookingForm.reset();
+        document.getElementById('booking-from').value = 'KCLT';
+        await renderStaffLive();
+        notify('Booking assigned; the pilot can now use it in Stratos.');
+        return;
+      }
+      if (!staffPreviewOpen) {
+        notify('Open the staff preview before creating a sample booking.');
+        return;
+      }
+      const pilot = [...sampleDesk.pilots, ...state.pilots].find(item => item.id === values.get('pilot_id'));
+      const aircraft = sampleDesk.aircraft.find(item => item.id === values.get('aircraft_id'));
+      if (!pilot || !aircraft) {
+        notify('Choose an active pilot and an aircraft from the sample fleet.');
+        return;
+      }
+      sampleDesk.bookings.push({
+        id: `demo-booking-${Date.now()}`,
+        flight_number: values.get('flight_number').trim().toUpperCase(),
+        departure_icao: departure,
+        arrival_icao: arrival,
+        callsign: pilot.callsign,
+        aircraft_name: aircraft.name,
+        status: 'booked'
+      });
+      bookingForm.reset();
+      document.getElementById('booking-from').value = 'KCLT';
+      renderStaffPreview();
+      notify('Sample Stratos booking assigned.');
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    render();
+    restoreSession().then(refreshLiveData).catch(error => {
+      notify(error instanceof Error ? error.message : 'Could not initialize the airline portal.');
+    });
   </script>
 </body>
 </html>
