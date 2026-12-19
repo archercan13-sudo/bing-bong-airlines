@@ -4,6 +4,12 @@ const supabaseUrl = Deno.env.get("SUPABASE_URL");
 const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
 const batchSecret = Deno.env.get("STRATOS_BATCH_SECRET");
+const pilotRankLevels: Record<string, number> = {
+  "Training FO": 1,
+  "First Officer": 2,
+  Captain: 3,
+  "Senior Captain": 4,
+};
 
 if (!supabaseUrl || !serviceRoleKey || !anonKey) {
   throw new Error("Missing SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, or SUPABASE_ANON_KEY.");
@@ -239,9 +245,6 @@ async function startFlight(userId: string, body: Record<string, unknown>) {
     .eq("pilot_id", userId)
     .maybeSingle());
   if (!booking) throw new ApiError(404, "Booking not found.");
-  if (booking.aircraft && booking.aircraft.minimum_rank > (await getProfileForUserId(userId)).rank_level) {
-    throw new ApiError(422, "Your pilot rank does not meet the aircraft minimum.");
-  }
   const active = checked(await db.from("flight_logs")
     .select("id")
     .eq("booking_id", bookingId)
@@ -249,13 +252,31 @@ async function startFlight(userId: string, body: Record<string, unknown>) {
     .eq("status", "in_progress")
     .maybeSingle());
   if (active) return { tracking_id: active.id };
+  if (!booking.departure_time) throw new ApiError(422, "A training staff member must schedule this flight before it can start.");
+  const profile = await getProfileForUserId(userId);
+  if (profile.status !== "active") throw new ApiError(403, "Only active pilots can start a scheduled flight.");
+  const route = checked(await db.from("route_catalog")
+    .select("minimum_rank_level")
+    .eq("departure_icao", booking.departure_icao)
+    .eq("arrival_icao", booking.arrival_icao)
+    .maybeSingle());
+  if (!route) throw new ApiError(422, "This booking is not an approved KCLT route.");
+  const assignedRankLevel = pilotRankLevels[String(booking.assigned_rank)];
+  if (assignedRankLevel === undefined
+    || assignedRankLevel < route.minimum_rank_level
+    || Number(profile.rank_level) < assignedRankLevel) {
+    throw new ApiError(422, "The assigned pilot rank does not meet the route minimum.");
+  }
+  if (booking.aircraft && booking.aircraft.minimum_rank > profile.rank_level) {
+    throw new ApiError(422, "Your pilot rank does not meet the aircraft minimum.");
+  }
   if (booking.status !== "booked") throw new ApiError(422, "This booking cannot be started.");
   if (!booking.aircraft) throw new ApiError(422, "An aircraft must be assigned before this booking can start.");
 
   const flight = checked(await db.from("flight_logs").insert({
     booking_id: booking.id,
     pilot_id: userId,
-    callsign: (await getProfileForUserId(userId)).callsign,
+    callsign: profile.callsign,
     departure_icao: booking.departure_icao,
     arrival_icao: booking.arrival_icao,
     flight_date: new Date().toISOString().slice(0, 10),

@@ -33,6 +33,8 @@
     .route-number{color:var(--muted);font-size:10px;font-weight:750}
     .route-destination strong{display:block;font-size:12px;letter-spacing:.02em}
     .route-destination small{display:block;color:var(--muted);font-size:10px}
+    .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .notice-blocked{background:#fbefed;color:#8b4236}
     @media(max-width:850px){.routes-grid{grid-template-columns:1fr}}
   </style>
 </head>
@@ -151,10 +153,10 @@
           <div class="lower-grid">
             <article class="content-card"><div class="eyebrow">Support &amp; training</div><h3>Open tickets</h3><div id="staff-tickets"></div></article>
             <article class="content-card"><div class="eyebrow">Flight review</div><h3>Review &amp; correct flights</h3><div class="table-wrap"><table><thead><tr><th>Callsign / Route</th><th>Pilot</th><th>Aircraft</th><th>Review status</th></tr></thead><tbody id="staff-flights"></tbody></table></div></article>
-            <article class="content-card"><div class="eyebrow">Membership</div><h3>Review roster</h3><div class="table-wrap"><table><thead><tr><th>Pilot</th><th>Callsign</th><th>Simulator</th><th>Membership</th></tr></thead><tbody id="staff-roster"></tbody></table></div></article>
+            <article class="content-card"><div class="eyebrow">Membership &amp; training</div><h3>Review roster</h3><div class="table-wrap"><table><thead><tr><th>Pilot</th><th>Callsign</th><th>Simulator</th><th>Training rank</th><th>Membership</th></tr></thead><tbody id="staff-roster"></tbody></table></div></article>
             <article class="content-card"><div class="eyebrow">Corrections</div><h3>Reported data issues</h3><div id="staff-reports"></div></article>
             <article class="content-card"><div class="eyebrow">Aircraft fleet</div><h3>Add an aircraft</h3><form id="aircraft-form" class="form"><div class="form-row"><div class="field"><label for="aircraft-icao">ICAO type</label><input id="aircraft-icao" name="icao" required maxlength="8" placeholder="B738"></div><div class="field"><label for="aircraft-registration">Registration</label><input id="aircraft-registration" name="registration" maxlength="12" placeholder="N123BB"></div></div><div class="field"><label for="aircraft-name">Aircraft name</label><input id="aircraft-name" name="name" required maxlength="80" placeholder="Boeing 737-800"></div><button class="btn btn-outline btn-small" type="submit">Add to fleet</button></form><div id="staff-aircraft"></div></article>
-            <article class="content-card"><div class="eyebrow">Stratos bookings</div><h3>Assign a flight to a pilot</h3><p class="card-sub">Stratos needs an assigned booking before it can start a flight.</p><form id="booking-form" class="form"><div class="form-row"><div class="field"><label for="booking-pilot">Pilot</label><select id="booking-pilot" name="pilot_id" required></select></div><div class="field"><label for="booking-number">Flight number</label><input id="booking-number" name="flight_number" required maxlength="12" placeholder="BBA101"></div></div><div class="form-row"><div class="field"><label for="booking-from">Departure ICAO</label><input id="booking-from" name="departure_icao" required minlength="4" maxlength="4" value="KCLT"></div><div class="field"><label for="booking-to">Arrival ICAO</label><input id="booking-to" name="arrival_icao" required minlength="4" maxlength="4" placeholder="KBOS"></div></div><div class="form-row"><div class="field"><label for="booking-aircraft">Aircraft</label><select id="booking-aircraft" name="aircraft_id" required></select></div><div class="field"><label for="booking-hours">Planned hours</label><input id="booking-hours" name="flight_time_hours" type="number" step="0.1" min="0.1" max="30" placeholder="2.1"></div></div><div class="field"><label for="booking-route">Route (optional)</label><input id="booking-route" name="route" maxlength="500" placeholder="DCT ..."></div><button class="btn btn-dark btn-small" type="submit">Create Stratos booking</button></form><div id="staff-bookings"></div></article>
+            <article class="content-card"><div class="eyebrow">Training staff · approved schedules</div><h3>Accept &amp; schedule a flight</h3><p class="card-sub">Choose a KCLT route, assign an eligible active pilot and rank, then approve the booking for Stratos.</p><form id="booking-form" class="form"><div class="form-row"><div class="field"><label for="booking-pilot">Active pilot</label><select id="booking-pilot" name="pilot_id" required></select></div><div class="field"><label for="booking-number">Flight number</label><input id="booking-number" name="flight_number" required maxlength="12" placeholder="BBA101"></div></div><div class="form-row"><div class="field"><label for="booking-route">KCLT route</label><select id="booking-route" name="arrival_icao" required></select></div><div class="field"><label for="booking-rank">Assigned rank</label><select id="booking-rank" name="assigned_rank" required></select></div></div><div class="form-row"><div class="field"><label for="booking-departure-time">Scheduled departure</label><input id="booking-departure-time" name="departure_time" type="datetime-local" required></div><div class="field"><label for="booking-aircraft">Aircraft</label><select id="booking-aircraft" name="aircraft_id" required></select></div></div><div class="field"><label for="booking-hours">Planned hours</label><input id="booking-hours" name="flight_time_hours" type="number" step="0.1" min="0.1" max="30" placeholder="2.1"></div>            <div id="booking-eligibility" class="notice" role="status" data-eligibility-message>Select a route and pilot to check rank eligibility.</div><button class="btn btn-dark btn-small" type="submit">Approve &amp; schedule flight</button></form><h3 style="margin-top:20px">Scheduled assignments</h3><div id="staff-bookings"></div></article>
           </div>
         </div>
       </div>
@@ -239,6 +241,7 @@
         name: 'Short-haul',
         range: '0–500 NM',
         rank: 'Training FO',
+        rankLevel: 1,
         routes: [
           ['KAVL', 'Asheville'], ['KGSP', 'Greenville'], ['KCAE', 'Columbia'],
           ['KRDU', 'Raleigh-Durham'], ['KILM', 'Wilmington'], ['KCHS', 'Charleston'],
@@ -254,6 +257,7 @@
         name: 'Medium-haul',
         range: '501–1,000 NM',
         rank: 'First Officer',
+        rankLevel: 2,
         routes: [
           ['KMCO', 'Orlando'], ['KTPA', 'Tampa'], ['KMIA', 'Miami'], ['KBOS', 'Boston'],
           ['KORD', "Chicago O'Hare"], ['KDTW', 'Detroit'], ['KIND', 'Indianapolis'],
@@ -267,6 +271,7 @@
         name: 'Long-haul',
         range: '1,001–2,000 NM',
         rank: 'Captain',
+        rankLevel: 3,
         routes: [
           ['KDEN', 'Denver'], ['KPHX', 'Phoenix'], ['KLAS', 'Las Vegas'],
           ['KSLC', 'Salt Lake City'], ['KSEA', 'Seattle'], ['KSFO', 'San Francisco'],
@@ -279,11 +284,19 @@
         name: 'Ultra-long-haul',
         range: '2,001+ NM',
         rank: 'Senior Captain',
+        rankLevel: 4,
         routes: [
           ['EGLL', 'London Heathrow'], ['LFPG', 'Paris Charles de Gaulle'],
           ['EDDF', 'Frankfurt']
         ]
       }
+    ];
+    const pilotRanks = [
+      { name: 'New Hire', level: 0 },
+      { name: 'Training FO', level: 1 },
+      { name: 'First Officer', level: 2 },
+      { name: 'Captain', level: 3 },
+      { name: 'Senior Captain', level: 4 }
     ];
     const config = window.BBA_SUPABASE_CONFIG || {};
     let supabaseSdk = null;
@@ -300,11 +313,11 @@
       : null;
     const sampleDesk = {
       pilots: [
-        { id: 'pilot-1', name: 'Jordan Miles', callsign: 'BBA104', simulator: 'X-Plane 12', status: 'pending' },
-        { id: 'pilot-2', name: 'Casey Rivers', callsign: 'BBA208', simulator: 'Microsoft Flight Simulator', status: 'active' }
+        { id: 'pilot-1', name: 'Jordan Miles', callsign: 'BBA104', simulator: 'X-Plane 12', status: 'pending', rank: 'Training FO', rank_level: 1 },
+        { id: 'pilot-2', name: 'Casey Rivers', callsign: 'BBA208', simulator: 'Microsoft Flight Simulator', status: 'active', rank: 'Captain', rank_level: 3 }
       ],
       aircraft: [
-        { id: 'aircraft-1', icao: 'B738', name: 'Boeing 737-800', registration: 'N123BB' }
+        { id: 'aircraft-1', icao: 'B738', name: 'Boeing 737-800', registration: 'N123BB', minimum_rank: 0, active: true }
       ],
       bookings: [],
       flights: [
@@ -335,6 +348,72 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[char]);
     let toastTimer;
+
+    function rankName(level) {
+      return pilotRanks.find(rank => rank.level === Number(level))?.name || 'New Hire';
+    }
+
+    function routeForArrival(arrival) {
+      return routeCategories.find(category => category.routes.some(([icao]) => icao === arrival));
+    }
+
+    function rankOptions(route, pilotLevel, selectedRank) {
+      if (!route || pilotLevel < route.rankLevel) return '<option value="">Pilot does not meet route minimum</option>';
+      return pilotRanks
+        .filter(rank => rank.level >= route.rankLevel && rank.level <= pilotLevel)
+        .map(rank => `<option value="${esc(rank.name)}" ${rank.name === selectedRank ? 'selected' : ''}>${esc(rank.name)}</option>`)
+        .join('');
+    }
+
+    function routeOptions(selectedArrival = '') {
+      return `<option value="">Choose a KCLT route</option>${routeCategories.map(category => `
+        <optgroup label="${esc(category.name)} · Minimum ${esc(category.rank)}">
+          ${category.routes.map(([icao, destination]) => `<option value="${esc(icao)}" ${icao === selectedArrival ? 'selected' : ''}>KCLT → ${esc(icao)} · ${esc(destination)}</option>`).join('')}
+        </optgroup>`).join('')}`;
+    }
+
+    function refreshBookingEligibility(form) {
+      const pilotSelect = form.querySelector('[name="pilot_id"]');
+      const routeSelect = form.querySelector('[name="arrival_icao"]');
+      const roleSelect = form.querySelector('[name="assigned_rank"]');
+      const pilotOption = pilotSelect.selectedOptions[0];
+      const route = routeForArrival(routeSelect.value);
+      const pilotLevel = Number(pilotOption?.dataset.rankLevel || 0);
+      const aircraftSelect = form.querySelector('[name="aircraft_id"]');
+      const aircraftLevel = Number(aircraftSelect?.selectedOptions[0]?.dataset.minimumRank || 0);
+      const previousRole = roleSelect.value;
+      const eligible = Boolean(route && pilotOption?.value && pilotLevel >= route.rankLevel && pilotLevel >= aircraftLevel);
+      roleSelect.innerHTML = rankOptions(route, pilotLevel, previousRole);
+      if (eligible && !roleSelect.value) roleSelect.value = route.rank;
+      roleSelect.disabled = !eligible;
+      form.querySelector('button[type="submit"]').disabled = !eligible;
+      const message = form.querySelector('[data-eligibility-message]');
+      message.classList.toggle('notice-blocked', Boolean(route && pilotOption?.value && !eligible));
+      if (!route || !pilotOption?.value) {
+        message.textContent = 'Select a route and active pilot to check rank eligibility.';
+      } else if (!eligible) {
+        message.textContent = pilotLevel < route.rankLevel
+          ? `Not eligible: ${pilotOption.textContent.split(' · ')[0]} is ${rankName(pilotLevel)}; this route requires ${route.rank} or higher.`
+          : `Not eligible: this aircraft requires rank ${aircraftLevel}, above the pilot's ${rankName(pilotLevel)} qualification.`;
+      } else {
+        message.textContent = `Eligible: ${route.name} requires ${route.rank} or higher. Assigned rank cannot exceed the pilot's ${rankName(pilotLevel)} qualification.`;
+      }
+    }
+
+    function routeRoleOptions(arrival, pilotLevel, selectedRank) {
+      return rankOptions(routeForArrival(arrival), pilotLevel, selectedRank);
+    }
+
+    function toLocalDateTime(value) {
+      if (!value) return '';
+      const date = new Date(value);
+      return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    }
+
+    function toUtcIso(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? null : date.toISOString();
+    }
 
     function notify(message) {
       const toast = document.getElementById('toast');
@@ -406,6 +485,38 @@
       if (staffPreviewOpen) renderStaffPreview();
     }
 
+    function renderBookingEditor(booking, pilots, aircraft) {
+      if (booking.status !== 'booked') {
+        return `<div class="staff-record"><div class="staff-record-title">${esc(booking.flight_number)} · KCLT → ${esc(booking.arrival_icao)} <span class="pill">${esc(booking.status)}</span></div><div class="staff-record-meta">${esc(booking.assigned_rank || 'Unassigned')} · ${esc(booking.departure_time ? new Date(booking.departure_time).toLocaleString() : 'No departure time')}</div></div>`;
+      }
+      const activePilots = pilots.filter(pilot => pilot.status === 'active');
+      const selectedPilot = activePilots.find(pilot => String(pilot.user_id || pilot.id) === String(booking.pilot_id));
+      const pilotLevel = Number(selectedPilot?.rank_level || 0);
+      return `
+        <div class="staff-record">
+          <div class="staff-record-title">${esc(booking.flight_number)} · KCLT → ${esc(booking.arrival_icao)} <span class="pill">${esc(booking.status)}</span></div>
+          <form class="form staff-booking-edit" data-booking-id="${esc(booking.id)}">
+            <div class="form-row">
+              <div class="field"><label>Assigned pilot</label><select name="pilot_id" required>${activePilots.map(pilot => {
+                const pilotId = pilot.user_id || pilot.id;
+                return `<option value="${esc(pilotId)}" data-rank-level="${Number(pilot.rank_level || 0)}" ${String(pilotId) === String(booking.pilot_id) ? 'selected' : ''}>${esc(pilot.callsign)} · ${esc(pilot.full_name || pilot.name)} · ${esc(rankName(pilot.rank_level))}</option>`;
+              }).join('')}</select></div>
+              <div class="field"><label>Flight number</label><input name="flight_number" required maxlength="12" value="${esc(booking.flight_number)}"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>KCLT destination</label><select name="arrival_icao" required>${routeOptions(booking.arrival_icao)}</select></div>
+              <div class="field"><label>Assigned rank</label><select name="assigned_rank" required>${routeRoleOptions(booking.arrival_icao, pilotLevel, booking.assigned_rank)}</select></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Scheduled departure</label><input name="departure_time" type="datetime-local" required value="${esc(toLocalDateTime(booking.departure_time))}"></div>
+              <div class="field"><label>Aircraft</label><select name="aircraft_id" required>${aircraft.map(item => `<option value="${esc(item.id)}" data-minimum-rank="${Number(item.minimum_rank || 0)}" ${String(item.id) === String(booking.aircraft_id) ? 'selected' : ''}>${esc(item.icao)} · ${esc(item.name)}</option>`).join('')}</select></div>
+            </div>
+            <div class="notice" data-eligibility-message role="status"></div>
+            <button class="btn btn-outline btn-small" type="submit">Save approved assignment</button>
+          </form>
+        </div>`;
+    }
+
     function renderStaffPreview() {
       const pilots = [...sampleDesk.pilots, ...state.pilots];
       const flights = [...sampleDesk.flights, ...state.flights];
@@ -446,6 +557,7 @@
         <tr><td><input aria-label="Pilot name" data-pilot="${index}" data-field="name" value="${esc(pilot.name)}"></td>
           <td><input aria-label="Callsign" data-pilot="${index}" data-field="callsign" value="${esc(pilot.callsign)}"></td>
           <td><input aria-label="Simulator" data-pilot="${index}" data-field="simulator" value="${esc(pilot.simulator)}"></td>
+          <td><select aria-label="Training rank" data-pilot="${index}" data-field="rank_level">${pilotRanks.map(rank => `<option value="${rank.level}" ${Number(pilot.rank_level || 0) === rank.level ? 'selected' : ''}>${esc(rank.name)}</option>`).join('')}</select></td>
           <td><select aria-label="Membership status" data-pilot="${index}" data-field="status">
             <option value="pending" ${pilot.status === 'pending' ? 'selected' : ''}>Pending</option>
             <option value="active" ${pilot.status === 'active' ? 'selected' : ''}>Active</option>
@@ -461,15 +573,18 @@
         </div>`).join('');
       const activePilots = pilots.filter(pilot => pilot.status === 'active');
       document.getElementById('booking-pilot').innerHTML = activePilots.length
-        ? activePilots.map(pilot => `<option value="${esc(pilot.id)}">${esc(pilot.callsign)} · ${esc(pilot.name)}</option>`).join('')
+        ? activePilots.map(pilot => `<option value="${esc(pilot.id)}" data-rank-level="${Number(pilot.rank_level || 0)}">${esc(pilot.callsign)} · ${esc(pilot.name)} · ${esc(rankName(pilot.rank_level))}</option>`).join('')
         : '<option value="">No active pilots</option>';
+      document.getElementById('booking-route').innerHTML = routeOptions();
       document.getElementById('booking-aircraft').innerHTML = sampleDesk.aircraft.length
-        ? sampleDesk.aircraft.map(aircraft => `<option value="${esc(aircraft.id)}">${esc(aircraft.icao)} · ${esc(aircraft.name)}</option>`).join('')
+        ? sampleDesk.aircraft.map(aircraft => `<option value="${esc(aircraft.id)}" data-minimum-rank="${Number(aircraft.minimum_rank || 0)}">${esc(aircraft.icao)} · ${esc(aircraft.name)}</option>`).join('')
         : '<option value="">Add an aircraft first</option>';
+      refreshBookingEligibility(document.getElementById('booking-form'));
       document.getElementById('staff-aircraft').innerHTML = sampleDesk.aircraft.map(aircraft =>
         `<div class="staff-record-meta">${esc(aircraft.icao)} · ${esc(aircraft.name)} · ${esc(aircraft.registration)}</div>`).join('') || '<div class="empty">No aircraft added.</div>';
       document.getElementById('staff-bookings').innerHTML = sampleDesk.bookings.map(booking =>
-        `<div class="staff-record-meta">${esc(booking.flight_number)} · ${esc(booking.callsign)} · ${esc(booking.departure_icao)} → ${esc(booking.arrival_icao)} · ${esc(booking.aircraft_name)}</div>`).join('') || '<div class="staff-record-meta">No bookings assigned yet.</div>';
+        renderBookingEditor(booking, pilots, sampleDesk.aircraft)).join('') || '<div class="staff-record-meta">No approved schedules yet.</div>';
+      document.querySelectorAll('.staff-booking-edit').forEach(refreshBookingEligibility);
     }
 
     async function loadPublicData() {
@@ -509,7 +624,7 @@
           .select('id, pilot_id, kind, subject, status, created_at')
           .order('updated_at', { ascending: false }).limit(50),
         supabaseClient.from('profiles')
-          .select('user_id, full_name, callsign, simulator, status, role')
+          .select('user_id, full_name, callsign, simulator, status, role, rank, rank_level')
           .order('created_at', { ascending: false }).limit(100),
         supabaseClient.from('flight_logs')
           .select('id, pilot_id, callsign, departure_icao, arrival_icao, aircraft, flight_date, on_vatsim, status, created_at')
@@ -521,7 +636,7 @@
           .select('id, icao, name, registration, minimum_rank')
           .eq('active', true).order('icao'),
         supabaseClient.from('bookings')
-          .select('id, pilot_id, flight_number, departure_icao, arrival_icao, status, aircraft_id, aircraft(name), profiles(full_name, callsign)')
+          .select('id, pilot_id, flight_number, departure_icao, arrival_icao, assigned_rank, departure_time, flight_time_hours, status, aircraft_id, aircraft(name, icao, minimum_rank), profiles(full_name, callsign, rank, rank_level)')
           .order('created_at', { ascending: false }).limit(50)
       ]);
       const [ticketResult, rosterResult, flightResult, reportResult, aircraftResult, bookingResult] = results;
@@ -564,8 +679,9 @@
         <tr><td><input aria-label="Pilot name" data-live-pilot="${esc(profile.user_id)}" data-field="full_name" value="${esc(profile.full_name)}"></td>
           <td><input aria-label="Callsign" data-live-pilot="${esc(profile.user_id)}" data-field="callsign" value="${esc(profile.callsign)}"></td>
           <td><input aria-label="Simulator" data-live-pilot="${esc(profile.user_id)}" data-field="simulator" value="${esc(profile.simulator)}"></td>
+          <td><select aria-label="Training rank" data-live-pilot="${esc(profile.user_id)}" data-field="rank_level">${pilotRanks.map(rank => `<option value="${rank.level}" ${Number(profile.rank_level || 0) === rank.level ? 'selected' : ''}>${esc(rank.name)}</option>`).join('')}</select></td>
           <td><select aria-label="Membership status" data-live-pilot="${esc(profile.user_id)}" data-field="status"><option value="pending" ${profile.status === 'pending' ? 'selected' : ''}>Pending</option><option value="active" ${profile.status === 'active' ? 'selected' : ''}>Active</option><option value="suspended" ${profile.status === 'suspended' ? 'selected' : ''}>Suspended</option></select><button class="btn btn-outline btn-small" data-live-save-pilot="${esc(profile.user_id)}">Save</button></td></tr>`).join('')
-        : '<tr><td colspan="4" class="empty">No pilot applications yet.</td></tr>';
+        : '<tr><td colspan="5" class="empty">No pilot applications yet.</td></tr>';
 
       const openReports = reportResult.data.filter(report => !['resolved', 'dismissed'].includes(report.status));
       document.getElementById('staff-reports').innerHTML = openReports.length ? openReports.map(report => `
@@ -574,17 +690,20 @@
 
       const activePilots = rosterResult.data.filter(profile => profile.status === 'active');
       document.getElementById('booking-pilot').innerHTML = activePilots.length
-        ? activePilots.map(profile => `<option value="${esc(profile.user_id)}">${esc(profile.callsign)} · ${esc(profile.full_name)}</option>`).join('')
+        ? activePilots.map(profile => `<option value="${esc(profile.user_id)}" data-rank-level="${Number(profile.rank_level || 0)}">${esc(profile.callsign)} · ${esc(profile.full_name)} · ${esc(rankName(profile.rank_level))}</option>`).join('')
         : '<option value="">No active pilots</option>';
+      document.getElementById('booking-route').innerHTML = routeOptions();
       document.getElementById('booking-aircraft').innerHTML = aircraftResult.data.length
-        ? aircraftResult.data.map(aircraft => `<option value="${esc(aircraft.id)}">${esc(aircraft.icao)} · ${esc(aircraft.name)}</option>`).join('')
+        ? aircraftResult.data.map(aircraft => `<option value="${esc(aircraft.id)}" data-minimum-rank="${Number(aircraft.minimum_rank || 0)}">${esc(aircraft.icao)} · ${esc(aircraft.name)}</option>`).join('')
         : '<option value="">Add an aircraft first</option>';
+      refreshBookingEligibility(document.getElementById('booking-form'));
       document.getElementById('staff-aircraft').innerHTML = aircraftResult.data.map(aircraft =>
         `<div class="staff-record-meta">${esc(aircraft.icao)} · ${esc(aircraft.name)} · ${esc(aircraft.registration || 'No registration')}</div>`).join('')
         || '<div class="empty">Add your fleet aircraft before creating bookings.</div>';
       document.getElementById('staff-bookings').innerHTML = bookingResult.data.map(booking =>
-        `<div class="staff-record-meta">${esc(booking.flight_number)} · ${esc(booking.profiles?.callsign || 'Pilot')} · ${esc(booking.departure_icao)} → ${esc(booking.arrival_icao)} · ${esc(booking.aircraft?.name || 'Aircraft missing')} · ${esc(booking.status)}</div>`).join('')
-        || '<div class="staff-record-meta">No Stratos bookings assigned.</div>';
+        renderBookingEditor(booking, rosterResult.data, aircraftResult.data)).join('')
+        || '<div class="staff-record-meta">No approved schedules yet.</div>';
+      document.querySelectorAll('.staff-booking-edit').forEach(refreshBookingEligibility);
     }
 
     async function refreshLiveData() {
@@ -732,6 +851,57 @@
     });
 
     document.getElementById('staff-workspace').addEventListener('submit', async event => {
+      const bookingEditForm = event.target.closest('.staff-booking-edit');
+      if (bookingEditForm) {
+        event.preventDefault();
+        const values = new FormData(bookingEditForm);
+        const pilotId = values.get('pilot_id');
+        const arrival = values.get('arrival_icao');
+        const assignedRank = values.get('assigned_rank');
+        const departureTime = toUtcIso(values.get('departure_time'));
+        const pilotOption = bookingEditForm.querySelector('[name="pilot_id"]').selectedOptions[0];
+        const pilot = liveStaff
+          ? { status: 'active', rank_level: Number(pilotOption?.dataset.rankLevel || 0) }
+          : [...sampleDesk.pilots, ...state.pilots].find(item => String(item.user_id || item.id) === String(pilotId));
+        const route = routeForArrival(arrival);
+        const aircraftOption = bookingEditForm.querySelector('[name="aircraft_id"]').selectedOptions[0];
+        const pilotLevel = Number(pilot?.rank_level || 0);
+        const aircraftLevel = Number(aircraftOption?.dataset.minimumRank || 0);
+        const role = pilotRanks.find(item => item.name === assignedRank);
+        if (!route || !departureTime || !pilot || pilot.status !== 'active' || !role
+          || role.level < route.rankLevel || role.level > pilotLevel
+          || aircraftLevel > pilotLevel) {
+          notify('That pilot, role, aircraft, or route does not meet the schedule requirements.');
+          refreshBookingEligibility(bookingEditForm);
+          return;
+        }
+        const update = {
+          pilot_id: pilotId,
+          flight_number: values.get('flight_number').trim().toUpperCase(),
+          departure_icao: 'KCLT',
+          arrival_icao: arrival,
+          assigned_rank: assignedRank,
+          departure_time: departureTime,
+          aircraft_id: Number(values.get('aircraft_id'))
+        };
+        if (liveStaff) {
+          const { error } = await supabaseClient.from('bookings').update(update).eq('id', bookingEditForm.dataset.bookingId);
+          if (error) {
+            notify(error.message);
+            return;
+          }
+          await renderStaffLive();
+          notify('Approved schedule and rank assignment updated.');
+          return;
+        }
+        const booking = sampleDesk.bookings.find(item => String(item.id) === bookingEditForm.dataset.bookingId);
+        if (!booking) return;
+        Object.assign(booking, update);
+        renderStaffPreview();
+        notify('Demo schedule and rank assignment updated.');
+        return;
+      }
+
       const liveForm = event.target.closest('.staff-live-reply');
       if (liveForm) {
         event.preventDefault();
@@ -802,7 +972,9 @@
           p_full_name: patch.full_name,
           p_callsign: patch.callsign,
           p_simulator: patch.simulator,
-          p_status: patch.status
+          p_status: patch.status,
+          p_rank: rankName(patch.rank_level),
+          p_rank_level: Number(patch.rank_level)
         });
         if (error) {
           notify(error.message);
@@ -845,7 +1017,22 @@
         const pilots = [...sampleDesk.pilots, ...state.pilots];
         const pilot = pilots[index];
         if (!pilot) return;
-        document.querySelectorAll(`[data-pilot="${index}"]`).forEach(input => pilot[input.dataset.field] = input.value);
+          const rankLevel = Number(document.querySelector(`[data-pilot="${index}"][data-field="rank_level"]`).value);
+          const status = document.querySelector(`[data-pilot="${index}"][data-field="status"]`).value;
+          const hasIneligibleBooking = sampleDesk.bookings.some(booking =>
+            String(booking.pilot_id) === String(pilot.id)
+            && booking.status === 'booked'
+            && (rankLevel < (routeForArrival(booking.arrival_icao)?.rankLevel || 0)
+              || rankLevel < (pilotRanks.find(rank => rank.name === booking.assigned_rank)?.level || 0)));
+          if (hasIneligibleBooking || (status !== 'active' && sampleDesk.bookings.some(booking =>
+            String(booking.pilot_id) === String(pilot.id) && booking.status === 'booked'))) {
+            notify('Reassign or cancel this pilot’s scheduled flights before changing rank or approval status.');
+            return;
+          }
+          document.querySelectorAll(`[data-pilot="${index}"]`).forEach(input => {
+            pilot[input.dataset.field] = input.dataset.field === 'rank_level' ? Number(input.value) : input.value;
+          });
+          pilot.rank = rankName(pilot.rank_level);
         render();
         notify('Roster correction saved in the demo console.');
       }
@@ -1074,14 +1261,33 @@
       notify('Aircraft added to the sample fleet.');
     });
 
+    document.getElementById('booking-form').addEventListener('change', event => {
+      refreshBookingEligibility(event.currentTarget);
+    });
+    document.getElementById('staff-workspace').addEventListener('change', event => {
+      const bookingForm = event.target.closest('.staff-booking-edit');
+      if (bookingForm) refreshBookingEligibility(bookingForm);
+    });
+
     document.getElementById('booking-form').addEventListener('submit', async event => {
       event.preventDefault();
       const bookingForm = event.currentTarget;
       const values = new FormData(bookingForm);
-      const departure = values.get('departure_icao').trim().toUpperCase();
-      const arrival = values.get('arrival_icao').trim().toUpperCase();
-      if (!/^[A-Z]{4}$/.test(departure) || !/^[A-Z]{4}$/.test(arrival)) {
-        notify('Enter a four-letter ICAO code for each airport.');
+      const arrival = values.get('arrival_icao');
+      const pilotOption = bookingForm.querySelector('[name="pilot_id"]').selectedOptions[0];
+      const aircraftOption = bookingForm.querySelector('[name="aircraft_id"]').selectedOptions[0];
+      const pilotLevel = Number(pilotOption?.dataset.rankLevel || 0);
+      const aircraftLevel = Number(aircraftOption?.dataset.minimumRank || 0);
+      const route = routeForArrival(arrival);
+      const assignedRank = pilotRanks.find(rank => rank.name === values.get('assigned_rank'));
+      const departureTime = toUtcIso(values.get('departure_time'));
+      const pilot = liveStaff
+        ? { status: 'active', rank_level: pilotLevel }
+        : [...sampleDesk.pilots, ...state.pilots].find(item => String(item.id) === String(values.get('pilot_id')));
+      if (!route || !pilot || pilot.status !== 'active' || !assignedRank || !departureTime
+        || assignedRank.level < route.rankLevel || assignedRank.level > pilotLevel || aircraftLevel > pilotLevel) {
+        refreshBookingEligibility(bookingForm);
+        notify('Cannot schedule: the pilot, assigned rank, aircraft, or route does not meet the requirements.');
         return;
       }
       if (liveStaff) {
@@ -1089,10 +1295,12 @@
         const { error } = await supabaseClient.from('bookings').insert({
           pilot_id: values.get('pilot_id'),
           flight_number: values.get('flight_number').trim().toUpperCase(),
-          departure_icao: departure,
+          departure_icao: 'KCLT',
           arrival_icao: arrival,
+          assigned_rank: values.get('assigned_rank'),
+          departure_time: departureTime,
           aircraft_id: Number(values.get('aircraft_id')),
-          route: values.get('route').trim(),
+          route: '',
           flight_time_hours: Number.isFinite(hours) && hours > 0 ? hours : null
         });
         if (error) {
@@ -1100,16 +1308,14 @@
           return;
         }
         bookingForm.reset();
-        document.getElementById('booking-from').value = 'KCLT';
         await renderStaffLive();
-        notify('Booking assigned; the pilot can now use it in Stratos.');
+        notify('Flight approved and scheduled for the assigned pilot.');
         return;
       }
       if (!staffPreviewOpen) {
         notify('Open the staff preview before creating a sample booking.');
         return;
       }
-      const pilot = [...sampleDesk.pilots, ...state.pilots].find(item => item.id === values.get('pilot_id'));
       const aircraft = sampleDesk.aircraft.find(item => item.id === values.get('aircraft_id'));
       if (!pilot || !aircraft) {
         notify('Choose an active pilot and an aircraft from the sample fleet.');
@@ -1118,16 +1324,20 @@
       sampleDesk.bookings.push({
         id: `demo-booking-${Date.now()}`,
         flight_number: values.get('flight_number').trim().toUpperCase(),
-        departure_icao: departure,
+        pilot_id: pilot.id,
+        departure_icao: 'KCLT',
         arrival_icao: arrival,
-        callsign: pilot.callsign,
+        assigned_rank: values.get('assigned_rank'),
+        departure_time: departureTime,
+        aircraft_id: aircraft.id,
+        flight_time_hours: Number(values.get('flight_time_hours')) || null,
         aircraft_name: aircraft.name,
-        status: 'booked'
+        status: 'booked',
+        approved_at: new Date().toISOString()
       });
       bookingForm.reset();
-      document.getElementById('booking-from').value = 'KCLT';
       renderStaffPreview();
-      notify('Sample Stratos booking assigned.');
+      notify('Demo flight approved and scheduled.');
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();

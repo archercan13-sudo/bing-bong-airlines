@@ -3,6 +3,7 @@
 A static GitHub Pages site with a Supabase-backed pilot portal, staff console, and Stratos ACARS-compatible Edge Function.
 
 The Routes tab lists 50 KCLT destinations grouped by haul length and minimum pilot rank.
+Active staff approve schedules, assign one pilot and a rank, and can edit upcoming bookings. Pilot qualifications are set by training staff; both the site and database reject assignments below route, pilot, or aircraft requirements.
 
 ## Preview
 
@@ -27,7 +28,7 @@ The site cannot establish VAP eligibility by itself. The airline must meet the s
 ## Supabase setup
 
 1. Create a Supabase project.
-2. In the Supabase SQL Editor, run `supabase/migrations/202612190001_initial_schema.sql`.
+2. Apply the migrations in order: run `202612190001_initial_schema.sql`, then `202612190002_scheduling_eligibility.sql`. Use either the SQL Editor or `supabase db push`; do not apply the same migrations twice.
 3. Set `url` and the project's **anon/public key** in `supabase-config.js`. Never put the service-role key in this file or any browser code.
 4. Sign up through the website. New pilot applications start as `pending`.
 5. Promote the first staff account in the SQL Editor, replacing the email:
@@ -40,11 +41,13 @@ The site cannot establish VAP eligibility by itself. The airline must meet the s
       and u.email = 'your-admin-email@example.com';
    ```
 
+    Active staff accounts are the training staff for rank and schedule management. In the Staff Portal, set each pilot's earned training rank before approving routes for them; new pilots default to `New Hire` and are not eligible for any route.
+
 6. Deploy the Stratos function with the Supabase CLI:
 
    ```sh
    supabase link --project-ref YOUR_PROJECT_REF
-   supabase db push
+   supabase db push # Skip if you already applied both migration files in the SQL Editor.
    supabase functions deploy stratos-api
    ```
 
@@ -56,7 +59,7 @@ The site cannot establish VAP eligibility by itself. The airline must meet the s
    https://YOUR_PROJECT_REF.supabase.co/functions/v1/stratos-api/api/stratos
    ```
 
-   Test the connection first. Staff must add aircraft and assign a booking to an approved pilot before Stratos can start that pilot's flight.
+   Test the connection first. Training staff must approve a scheduled KCLT route, assign an active pilot a rank at or above the route minimum, and choose an aircraft the pilot is qualified to fly before Stratos can start the flight.
 
 The API is an independent compatibility implementation based on the published StratosCore contract, not the official phpVMS module. Verify the Console handshake and a test flight before using it for real operations. Optional batched position updates require `STRATOS_BATCH_SECRET` to be set in Supabase Function Secrets and configured in Stratos Console.
 
@@ -66,7 +69,7 @@ The workflow in `.github/workflows/pages.yml` deploys the site on pushes to `mai
 
 ## Current boundaries
 
-- The Supabase-backed pilot, staff, and flight screens activate after `supabase-config.js` is configured and the migration is applied.
-- Stratos bookings require approved pilot accounts and aircraft entered by staff.
+- The Supabase-backed pilot, staff, and flight screens activate after `supabase-config.js` is configured and both migrations are applied.
+- Schedule qualification is enforced by the website, Supabase database trigger, and Stratos flight-start check.
 - Live ACARS, authentication, and shared records are not available in the static demo mode.
 - SimBrief is linked for dispatch planning; importing SimBrief plans requires a separate API integration.
