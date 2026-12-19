@@ -2,6 +2,8 @@
 
 A static GitHub Pages site with a Supabase-backed pilot portal, staff console, and Stratos ACARS-compatible Edge Function.
 
+The Routes tab lists 50 KCLT destinations grouped by haul length and minimum pilot rank.
+
 ## Preview
 
 Without Supabase settings, the site runs in demo mode. The staff portal has sample tickets, training requests, flights, roster records, aircraft, and bookings. Demo submissions and edits are saved in this browser's local storage, not sent to Supabase; clear the browser's site data to remove them.

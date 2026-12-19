@@ -20,6 +20,21 @@
     @media(max-width:850px){.hero-inner{grid-template-columns:1fr .8fr;gap:20px}.overview-grid{grid-template-columns:1fr 1fr}.feature-card{grid-column:span 2}.two-col{grid-template-columns:1fr}.route-visual{min-height:260px}.hero{padding:50px 0}.hero h1{font-size:60px}.staff-grid{grid-template-columns:1fr}}
     @media(max-width:620px){.wrap{width:min(100% - 30px,1180px)}.topbar{height:auto;min-height:70px;flex-wrap:wrap;padding:13px 0}.nav{width:100%;overflow:auto;justify-content:space-between}.nav button{padding:8px 9px;font-size:11px;white-space:nowrap}.nav .nav-join{margin:0}.hero{padding:42px 0 30px}.hero-inner{grid-template-columns:1fr}.hero h1{font-size:58px}.route-visual{min-height:250px;margin-top:2px}.route-card{inset:10px 0}.ticker-inner{overflow:hidden;justify-content:flex-start}.ticker span{font-size:9px}.section{padding:32px 0}.overview-grid{gap:9px}.feature-card{grid-column:span 2;min-height:160px;padding:18px}.metric{min-height:125px;padding:15px}.metric strong{font-size:34px}.metric-top{font-size:9px}.lower-grid{grid-template-columns:1fr}.section-head h2{font-size:23px}.page-heading{padding:32px 0 23px}.page-heading h1{font-size:34px}.content-card{padding:17px}.form-row{grid-template-columns:1fr}.foot{align-items:flex-start;flex-direction:column}.quick-links{grid-template-columns:1fr 1fr}.partner-panel{align-items:flex-start;flex-direction:column;padding:17px}.vatsim-logo{min-width:0;width:100%}}
   </style>
+  <style>
+    .routes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+    .route-category{padding:21px}
+    .route-category-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .route-category-heading h2{margin:0;font-size:20px;letter-spacing:-.04em}
+    .route-category-heading p{margin:3px 0 0;color:var(--muted);font-size:12px}
+    .route-qualification{flex:none;padding:5px 9px;border-radius:99px;background:#eff3dc;color:#526337;font-size:10px;font-weight:800}
+    .route-category .card-sub{margin:13px 0 5px}
+    .route-list{margin:0;padding:0;list-style:none}
+    .route-item{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--line)}
+    .route-number{color:var(--muted);font-size:10px;font-weight:750}
+    .route-destination strong{display:block;font-size:12px;letter-spacing:.02em}
+    .route-destination small{display:block;color:var(--muted);font-size:10px}
+    @media(max-width:850px){.routes-grid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
   <header class="top">
@@ -30,6 +45,7 @@
       <nav class="nav" aria-label="Main navigation">
         <button class="active" data-page="home">Home</button>
         <button data-page="flights">Flight board</button>
+        <button data-page="routes">Routes</button>
         <button data-page="roster">Pilot roster</button>
         <button data-page="help">Help desk</button>
         <button data-page="staff">Staff portal</button>
@@ -162,6 +178,11 @@
       </div>
     </section>
 
+    <section class="view" id="routes">
+      <div class="page-heading"><div class="wrap"><div class="kicker">Bing Bong route network</div><h1>Routes from Charlotte.</h1><p>Choose a route that matches your current pilot rank. All listed flights depart from KCLT.</p></div></div>
+      <div class="wrap page-body"><div class="routes-grid" id="route-categories"></div></div>
+    </section>
+
     <section class="view" id="help">
       <div class="page-heading"><div class="wrap"><div class="kicker">We’ve got your six</div><h1>Training &amp; help desk.</h1><p>Ask a question, request training, or get pointed in the right direction.</p></div></div>
       <div class="wrap page-body two-col">
@@ -212,6 +233,58 @@
     const KEY = 'bba-site-preview-v1';
     const PRIVACY_POLICY_VERSION = '1.0';
     const emptyState = { pilots: [], flights: [], tickets: [], reports: [] };
+    const routeCategories = [
+      {
+        id: 'short-haul',
+        name: 'Short-haul',
+        range: '0–500 NM',
+        rank: 'Training FO',
+        routes: [
+          ['KAVL', 'Asheville'], ['KGSP', 'Greenville'], ['KCAE', 'Columbia'],
+          ['KRDU', 'Raleigh-Durham'], ['KILM', 'Wilmington'], ['KCHS', 'Charleston'],
+          ['KMYR', 'Myrtle Beach'], ['KTYS', 'Knoxville'], ['KGSO', 'Greensboro'],
+          ['KORF', 'Norfolk'], ['KATL', 'Atlanta'], ['KBNA', 'Nashville'],
+          ['KJAX', 'Jacksonville'], ['KBWI', 'Baltimore'], ['KDCA', 'Washington National'],
+          ['KPIT', 'Pittsburgh'], ['KCVG', 'Cincinnati'], ['KJFK', 'New York JFK'],
+          ['KEWR', 'Newark'], ['KPHL', 'Philadelphia']
+        ]
+      },
+      {
+        id: 'medium-haul',
+        name: 'Medium-haul',
+        range: '501–1,000 NM',
+        rank: 'First Officer',
+        routes: [
+          ['KMCO', 'Orlando'], ['KTPA', 'Tampa'], ['KMIA', 'Miami'], ['KBOS', 'Boston'],
+          ['KORD', "Chicago O'Hare"], ['KDTW', 'Detroit'], ['KIND', 'Indianapolis'],
+          ['KSTL', 'St. Louis'], ['KMSY', 'New Orleans'], ['KIAH', 'Houston'],
+          ['KDFW', 'Dallas/Fort Worth'], ['KAUS', 'Austin'], ['KMSP', 'Minneapolis'],
+          ['MYNN', 'Nassau'], ['CYYZ', 'Toronto'], ['CYUL', 'Montréal']
+        ]
+      },
+      {
+        id: 'long-haul',
+        name: 'Long-haul',
+        range: '1,001–2,000 NM',
+        rank: 'Captain',
+        routes: [
+          ['KDEN', 'Denver'], ['KPHX', 'Phoenix'], ['KLAS', 'Las Vegas'],
+          ['KSLC', 'Salt Lake City'], ['KSEA', 'Seattle'], ['KSFO', 'San Francisco'],
+          ['KLAX', 'Los Angeles'], ['MMUN', 'Cancún'], ['MMMX', 'Mexico City'],
+          ['TJSJ', 'San Juan'], ['MDPC', 'Punta Cana']
+        ]
+      },
+      {
+        id: 'ultra-long-haul',
+        name: 'Ultra-long-haul',
+        range: '2,001+ NM',
+        rank: 'Senior Captain',
+        routes: [
+          ['EGLL', 'London Heathrow'], ['LFPG', 'Paris Charles de Gaulle'],
+          ['EDDF', 'Frankfurt']
+        ]
+      }
+    ];
     const config = window.BBA_SUPABASE_CONFIG || {};
     let supabaseSdk = null;
     let supabaseLoadError = null;
@@ -290,6 +363,24 @@
       event.preventDefault();
       go(element.dataset.pageLink);
     }));
+
+    function renderRoutes() {
+      let routeNumber = 1;
+      document.getElementById('route-categories').innerHTML = routeCategories.map(category => `
+        <article class="content-card route-category" aria-labelledby="${category.id}-title">
+          <div class="route-category-heading">
+            <div><h2 id="${category.id}-title">${esc(category.name)}</h2><p>${esc(category.range)}</p></div>
+            <span class="route-qualification">${esc(category.rank)}</span>
+          </div>
+          <p class="card-sub">${category.routes.length} routes · Minimum rank: ${esc(category.rank)}</p>
+          <ol class="route-list">${category.routes.map(([icao, destination]) => `
+            <li class="route-item">
+              <span class="route-number">${String(routeNumber++).padStart(2, '0')}</span>
+              <span class="route-destination"><strong>KCLT → ${esc(icao)}</strong><small>${esc(destination)}</small></span>
+            </li>`).join('')}
+          </ol>
+        </article>`).join('');
+    }
 
     function render() {
       const visiblePilots = remoteRoster || state.pilots.filter(pilot => pilot.status !== 'pending' && pilot.status !== 'suspended');
@@ -1041,6 +1132,7 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
     document.getElementById('flight-date').value = new Date().toISOString().slice(0, 10);
+    renderRoutes();
     render();
     restoreSession().then(refreshLiveData).catch(error => {
       notify(error instanceof Error ? error.message : 'Could not initialize the airline portal.');
