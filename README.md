@@ -65,7 +65,7 @@ The API is an independent compatibility implementation based on the published St
 
 ## Publish with GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` deploys the site on pushes to `main`. Enable **Settings → Pages → Build and deployment → GitHub Actions** once. The root `CNAME` file configures `BingBongAirline.us`. At your DNS provider, point the apex (`@`) to GitHub Pages with these A records:
+The workflow in `.github/workflows/pages.yml` deploys the site on pushes to `main`. Enable **Settings → Pages → Build and deployment → GitHub Actions** once. The root `CNAME` file configures `bingbongairlines.us`. At your DNS provider, point the apex (`@`) to GitHub Pages with these A records:
 
 ```text
 185.199.108.153
@@ -83,7 +83,7 @@ For IPv6, also add these AAAA records:
 2606:50c0:8003::153
 ```
 
-Optionally, point `www` to `archercan13-sudo.github.io` with a CNAME record. After the DNS changes propagate, confirm `BingBongAirline.us` is listed under **Settings → Pages → Custom domain** and enable **Enforce HTTPS**.
+Optionally, point `www` to `archercan13-sudo.github.io` with a CNAME record. After the DNS changes propagate, confirm `bingbongairlines.us` is listed under **Settings → Pages → Custom domain** and enable **Enforce HTTPS**.
 
 ## Current boundaries
 
