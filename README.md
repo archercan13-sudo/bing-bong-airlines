@@ -7,7 +7,7 @@ Active staff approve schedules, assign one pilot and a rank, and can edit upcomi
 
 ## Preview
 
-Without Supabase settings, the site runs in demo mode. The staff portal has sample tickets, training requests, flights, roster records, aircraft, and bookings. Demo submissions and edits are saved in this browser's local storage, not sent to Supabase; clear the browser's site data to remove them.
+Without Supabase settings, public sign-up, shared records, and live staff sign-in are unavailable. Demo submissions are saved in this browser's local storage, not sent to Supabase. The interactive sample staff console is available only on localhost during development and is disabled on the public site; never enter real pilot or support information in demo mode.
 
 ## VATSIM VA Partner Policy
 

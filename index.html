@@ -137,14 +137,14 @@
         <article class="content-card">
           <div class="eyebrow">Staff access</div>
           <h2>Operations console</h2>
-          <p class="card-sub">Staff sign in with their approved airline account. Use the preview button to explore the layout with sample data.</p>
+          <p class="card-sub">Staff sign in with their approved airline account.</p>
           <form id="staff-login-form" class="form">
             <div class="form-row"><div class="field"><label for="staff-email">Email</label><input id="staff-email" name="email" type="email" autocomplete="username" required placeholder="staff@example.com"></div><div class="field"><label for="staff-password">Password</label><input id="staff-password" name="password" type="password" autocomplete="current-password" required placeholder="Account password"></div></div>
             <button class="btn btn-dark" type="submit">Sign in to staff console</button>
             <div id="staff-auth-message" class="card-sub" role="status"></div>
           </form>
-          <div class="notice">Preview only: changes here are local to this browser and reset when the page reloads. Do not enter real pilot or support information.</div>
-          <button id="open-staff-preview" class="btn btn-dark">Open interactive staff preview →</button>
+          <div id="staff-preview-notice" class="notice">Staff sign-in requires the configured airline account.</div>
+          <button id="open-staff-preview" class="btn btn-dark" hidden>Open local staff preview →</button>
           <button id="close-staff-preview" class="btn btn-outline" hidden>Close preview</button>
           <button id="staff-sign-out" class="btn btn-outline" hidden>Sign out</button>
         </article>
@@ -311,6 +311,19 @@
     const supabaseClient = supabaseSdk && config.url && config.anonKey
       ? supabaseSdk.createClient(config.url, config.anonKey)
       : null;
+    const supabaseConfigured = Boolean(config.url && config.anonKey);
+    const isLocalHost = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+    const allowStaffPreview = isLocalHost && !supabaseConfigured;
+    const staffPreviewButton = document.getElementById('open-staff-preview');
+    const staffPreviewNotice = document.getElementById('staff-preview-notice');
+    staffPreviewButton.hidden = !allowStaffPreview;
+    if (allowStaffPreview) {
+      staffPreviewNotice.textContent = 'Local development preview only. Sample records are not real airline data; do not enter real pilot or support information.';
+    } else if (!supabaseConfigured) {
+      staffPreviewNotice.textContent = 'Staff sign-in is unavailable until the airline database is configured. The sample staff console is disabled on this public site.';
+    } else {
+      staffPreviewNotice.textContent = 'The live staff console is available only to approved, active staff accounts.';
+    }
     const sampleDesk = {
       pilots: [
         { id: 'pilot-1', name: 'Jordan Miles', callsign: 'BBA104', simulator: 'X-Plane 12', status: 'pending', rank: 'Training FO', rank_level: 1 },
@@ -482,7 +495,7 @@
       document.getElementById('report-list').innerHTML = state.reports.length
         ? state.reports.map(report => `<div class="ticket-item"><div class="ticket-title">${esc(report.kind)} · ${esc(report.reference)}</div><div class="ticket-meta">Status: ${esc(report.status)}</div><div class="ticket-body">${esc(report.details)}</div></div>`).join('')
         : '';
-      if (staffPreviewOpen) renderStaffPreview();
+      if (staffPreviewOpen && allowStaffPreview) renderStaffPreview();
     }
 
     function renderBookingEditor(booking, pilots, aircraft) {
@@ -518,6 +531,7 @@
     }
 
     function renderStaffPreview() {
+      if (!allowStaffPreview || !staffPreviewOpen) return;
       const pilots = [...sampleDesk.pilots, ...state.pilots];
       const flights = [...sampleDesk.flights, ...state.flights];
       const tickets = [...sampleDesk.tickets, ...state.tickets.map(ticket => ({
@@ -756,7 +770,7 @@
       const form = event.currentTarget;
       const message = document.getElementById('staff-auth-message');
       if (!supabaseClient) {
-        message.textContent = 'Live login is not configured in this preview. Use the sample staff console below.';
+        message.textContent = 'Live sign-in is unavailable until Supabase is configured.';
         form.reset();
         return;
       }
@@ -804,7 +818,7 @@
       liveStaff = false;
       document.getElementById('staff-workspace').hidden = true;
       document.getElementById('staff-sign-out').hidden = true;
-      document.getElementById('open-staff-preview').hidden = false;
+      staffPreviewButton.hidden = !allowStaffPreview;
       document.getElementById('staff-auth-message').textContent = 'Signed out.';
     });
 
@@ -835,18 +849,19 @@
       }
     }
 
-    document.getElementById('open-staff-preview').addEventListener('click', () => {
+    staffPreviewButton.addEventListener('click', () => {
+      if (!allowStaffPreview) return;
       staffPreviewOpen = true;
       document.getElementById('staff-workspace').hidden = false;
-      document.getElementById('open-staff-preview').hidden = true;
+      staffPreviewButton.hidden = true;
       document.getElementById('close-staff-preview').hidden = false;
       render();
-      notify('Interactive demo console opened. Sample records are not real airline data.');
+      notify('Local demo console opened. Sample records are not real airline data.');
     });
     document.getElementById('close-staff-preview').addEventListener('click', () => {
       staffPreviewOpen = false;
       document.getElementById('staff-workspace').hidden = true;
-      document.getElementById('open-staff-preview').hidden = false;
+      staffPreviewButton.hidden = !allowStaffPreview;
       document.getElementById('close-staff-preview').hidden = true;
     });
 
