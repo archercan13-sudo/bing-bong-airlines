@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a26">
+  <meta name="description" content="Bing Bong Airlines — a friendly virtual airline based at Charlotte Douglas International Airport (CLT).">
+  <title>Privacy — Bing Bong Airlines</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script data-cfasync="false">
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('bba-theme'); } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topbar">
+      <a class="brand" href="/" aria-label="Bing Bong Airlines home">
+        <span class="brand-mark">BB</span><span>BING BONG AIRLINES<small>VIRTUAL AIRLINE · EST. AT CLT</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" data-nav="home">Home</a>
+        <a href="/flights/" data-nav="flights">Flight board</a>
+        <a href="/routes/" data-nav="routes">Routes</a>
+        <a href="/roster/" data-nav="roster">Pilot roster</a>
+        <a href="/help/" data-nav="help">Help desk</a>
+        <a href="/staff/" data-nav="staff">Staff portal</a>
+        <a class="active" aria-current="page" href="/privacy/" data-nav="privacy">Privacy</a>
+        <a class="nav-join" href="/roster/" data-nav="roster">Join the crew ↗</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="privacy">
+      <div class="page-heading"><div class="wrap"><div class="kicker">Your information</div><h1>Privacy Policy.</h1><p>Version 1.0 · Last updated December 19, 2026</p></div></div>
+      <div class="wrap page-body">
+        <article class="content-card privacy-copy">
+          <p><strong>Bing Bong Airlines</strong> operates this virtual airline website. We collect and use member information only to manage the roster, flights, training, and support described here.</p>
+          <h3>Information we collect</h3>
+          <ul>
+            <li>Account details: email address, name, callsign, simulator, and application/approval status.</li>
+            <li>Flight records: callsign, departure and arrival ICAO codes, UTC flight date, aircraft, simulator, flight duration, and optional ACARS telemetry such as position and phase.</li>
+            <li>Support and training tickets, replies, and reports about incorrect records.</li>
+            <li>Your privacy consent record, including the policy version and time you consented.</li>
+          </ul>
+          <h3>Why we use it and what is public</h3>
+          <p>We use this information to process membership applications, operate the roster, record and review flights, provide training/support, and meet virtual airline audit requirements. The active roster displays pilot names, callsigns, and simulator choices. Accepted flight records display callsign, route, pilot name while the profile is active, aircraft, UTC flight date, and whether the pilot reports the flight was on VATSIM. Do not submit sensitive personal information in flight remarks or support tickets.</p>
+          <p>We do not automatically send your records to VATSIM. The airline may provide flight records to VATSIM’s VA audit staff when requested under the VA Partner Policy.</p>
+          <h3>Services and security</h3>
+          <p>The website is hosted through GitHub Pages. In preview mode, sample form data is stored in this browser’s local storage and is not sent to the airline database. When configured, Supabase provides authentication and stores account and operational data; its client library is loaded from esm.sh, and the sign-in session is kept in browser storage. The site links to VATSIM, Discord, and SimBrief; those services have their own privacy practices. We use HTTPS, database access controls, and staff-only access for private records. No online service can guarantee absolute security.</p>
+          <h3>Retention and deletion</h3>
+          <p>Account, roster, ticket, and report data are kept while membership is active. If you request account deletion, staff will remove your account and associated support/ticket data. Accepted flight audit records may be retained for up to 12 months after deletion, separated from your profile; the callsign, route, UTC date, aircraft, and flight timing may remain for audit/history. ACARS position data and free-text remarks are removed from those retained records. Expired retained records are removed through the airline’s retention cleanup.</p>
+          <h3>Your choices and requests</h3>
+          <p>You may request access to, correction of, or deletion of your personal data, or withdraw consent, by emailing <a class="privacy-contact" href="mailto:BBAAdmin1@gmail.com">BBAAdmin1@gmail.com</a>. Withdrawing consent may mean we cannot continue your membership. We will verify requests before making account changes. Public roster information can be removed by ending membership or requesting an update.</p>
+          <h3>Contact</h3>
+          <p class="privacy-contact">Bing Bong Airlines · <a href="mailto:BBAAdmin1@gmail.com">BBAAdmin1@gmail.com</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Bing Bong Airlines · Virtual airline based at KCLT</span><span><a href="/privacy/">Privacy Policy</a> · Flying on X-Plane &amp; MSFS · VATSIM partner · <a href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Come fly with us ↗</a></span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script data-cfasync="false">
+    (() => {
+      const button = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const label = () => {
+        const dark = root.dataset.theme === 'dark';
+        button.textContent = dark ? '☀' : '☾';
+        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', button.title);
+      };
+      button.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('bba-theme', root.dataset.theme); } catch {}
+        label();
+      });
+      label();
+    })();
+  </script>
+  <script data-cfasync="false" src="/supabase-config.js"></script>
+  <script data-cfasync="false" type="module" src="/assets/app.js"></script>
+</body>
+</html>

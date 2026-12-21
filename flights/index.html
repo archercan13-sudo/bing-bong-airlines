@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a26">
+  <meta name="description" content="Bing Bong Airlines — a friendly virtual airline based at Charlotte Douglas International Airport (CLT).">
+  <title>Flight board — Bing Bong Airlines</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script data-cfasync="false">
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('bba-theme'); } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topbar">
+      <a class="brand" href="/" aria-label="Bing Bong Airlines home">
+        <span class="brand-mark">BB</span><span>BING BONG AIRLINES<small>VIRTUAL AIRLINE · EST. AT CLT</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" data-nav="home">Home</a>
+        <a class="active" aria-current="page" href="/flights/" data-nav="flights">Flight board</a>
+        <a href="/routes/" data-nav="routes">Routes</a>
+        <a href="/roster/" data-nav="roster">Pilot roster</a>
+        <a href="/help/" data-nav="help">Help desk</a>
+        <a href="/staff/" data-nav="staff">Staff portal</a>
+        <a href="/privacy/" data-nav="privacy">Privacy</a>
+        <a class="nav-join" href="/roster/" data-nav="roster">Join the crew ↗</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="flights">
+      <div class="page-heading"><div class="wrap"><div class="kicker">The flight board</div><h1>Every leg tells a story.</h1><p>Log your flights and see the routes our pilots are flying.</p></div></div>
+      <div class="wrap page-body two-col">
+        <article class="content-card"><div class="eyebrow">After landing</div><h2>Log a flight</h2><p class="card-sub">Record your callsign, route, pilot, and aircraft.</p><div class="notice">Manual logs are preview-only here. The Stratos-compatible API and shared database are scaffolded, but need a Supabase project before they can accept real flights.</div>
+          <form id="flight-form" class="form">
+            <div class="form-row"><div class="field"><label for="flight-callsign">Callsign</label><input id="flight-callsign" name="callsign" required maxlength="12" placeholder="BBA123"></div><div class="field"><label for="flight-aircraft">Aircraft</label><input id="flight-aircraft" name="aircraft" required maxlength="50" placeholder="Boeing 737-800"></div></div>
+            <div class="form-row"><div class="field"><label for="flight-from">Departure ICAO</label><input id="flight-from" name="from" required minlength="4" maxlength="4" placeholder="KCLT"></div><div class="field"><label for="flight-to">Arrival ICAO</label><input id="flight-to" name="to" required minlength="4" maxlength="4" placeholder="KBOS"></div></div>
+            <div class="field"><label for="flight-date">Flight date (UTC)</label><input id="flight-date" name="flight_date" type="date" required></div>
+            <label class="consent-check"><input name="on_vatsim" type="checkbox"><span>I confirm this flight was flown on the VATSIM network.</span></label>
+            <div class="field"><label for="flight-pilot">Pilot</label><input id="flight-pilot" name="pilot" required maxlength="60" placeholder="Pilot name"></div>
+            <div class="field"><label for="flight-sim">Simulator</label><select id="flight-sim" name="simulator" required><option value="">Choose your sim</option><option>X-Plane 11</option><option>X-Plane 12</option><option>Microsoft Flight Simulator</option></select></div>
+            <button class="btn btn-dark" type="submit">Add to flight board ↗</button>
+          </form>
+        </article>
+        <article class="content-card"><div class="eyebrow">From the logbook</div><h2>Accepted flight records</h2><p class="card-sub">Public audit records include callsign, route, UTC date, aircraft, and whether the pilot reports the flight was on VATSIM.</p><div class="table-wrap"><table><thead><tr><th>Route</th><th>Callsign</th><th>Pilot</th><th>Aircraft</th><th>Flight date (UTC)</th><th>VATSIM reported</th></tr></thead><tbody id="flight-rows"></tbody></table></div><div class="integration"><div><strong>SimBrief flight planning</strong><small>Build your dispatch before you fly.</small></div><a class="btn btn-outline btn-small" href="https://www.simbrief.com/system/dispatch.php" target="_blank" rel="noopener">Open SimBrief ↗</a></div><div class="integration"><div><strong>Stratos ACARS API</strong><small>Compatible endpoint is scaffolded; connect your Supabase project to activate it.</small></div><span class="status">CONFIG NEEDED</span></div></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Bing Bong Airlines · Virtual airline based at KCLT</span><span><a href="/privacy/">Privacy Policy</a> · Flying on X-Plane &amp; MSFS · VATSIM partner · <a href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Come fly with us ↗</a></span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script data-cfasync="false">
+    (() => {
+      const button = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const label = () => {
+        const dark = root.dataset.theme === 'dark';
+        button.textContent = dark ? '☀' : '☾';
+        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', button.title);
+      };
+      button.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('bba-theme', root.dataset.theme); } catch {}
+        label();
+      });
+      label();
+    })();
+  </script>
+  <script data-cfasync="false" src="/supabase-config.js"></script>
+  <script data-cfasync="false" type="module" src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a26">
+  <meta name="description" content="Bing Bong Airlines — a friendly virtual airline based at Charlotte Douglas International Airport (CLT).">
+  <title>Pilot roster — Bing Bong Airlines</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script data-cfasync="false">
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('bba-theme'); } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topbar">
+      <a class="brand" href="/" aria-label="Bing Bong Airlines home">
+        <span class="brand-mark">BB</span><span>BING BONG AIRLINES<small>VIRTUAL AIRLINE · EST. AT CLT</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" data-nav="home">Home</a>
+        <a href="/flights/" data-nav="flights">Flight board</a>
+        <a href="/routes/" data-nav="routes">Routes</a>
+        <a class="active" aria-current="page" href="/roster/" data-nav="roster">Pilot roster</a>
+        <a href="/help/" data-nav="help">Help desk</a>
+        <a href="/staff/" data-nav="staff">Staff portal</a>
+        <a href="/privacy/" data-nav="privacy">Privacy</a>
+        <a class="nav-join" href="/roster/" data-nav="roster">Join the crew ↗</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="roster">
+      <div class="page-heading"><div class="wrap"><div class="kicker">Your people, your airline</div><h1>The crew roster.</h1><p>Come fly with us. All simulator experience levels welcome.</p></div></div>
+      <div class="wrap page-body two-col">
+        <article class="content-card"><div class="eyebrow">First officer to captain</div><h2>Join Bing Bong Airlines</h2><p class="card-sub">Send an application to join the crew.</p><div class="notice">Preview applications are local to this browser. The Supabase account and approval flow must be configured before real pilot sign-ups.</div>
+          <form id="signup-form" class="form">
+            <div class="field"><label for="pilot-name">Name</label><input id="pilot-name" name="name" required maxlength="60" placeholder="How should we know you?"></div>
+            <div id="signup-credentials" class="form-row"><div class="field"><label for="pilot-email">Email</label><input id="pilot-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="pilot-password">Create password</label><input id="pilot-password" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div></div>
+            <div class="form-row"><div class="field"><label for="pilot-callsign">Callsign</label><input id="pilot-callsign" name="callsign" required maxlength="12" placeholder="BBA123"></div><div class="field"><label for="pilot-sim">Simulator</label><select id="pilot-sim" name="simulator" required><option value="">Choose your sim</option><option>X-Plane 11</option><option>X-Plane 12</option><option>Microsoft Flight Simulator</option><option>Multiple simulators</option></select></div></div>
+            <label class="consent-check"><input name="privacy_consent" type="checkbox" required><span>I consent to the collection and use of my account, roster, flight, and support data as described in the <a href="/privacy/">Privacy Policy</a>, including public display of my active roster details and accepted flight records.</span></label>
+            <button class="btn btn-dark" type="submit">Send my application ↗</button>
+          </form>
+        </article>
+        <article class="content-card"><div class="eyebrow">The flight deck</div><h2>Our pilots <span class="pill" id="roster-count">0</span></h2><p class="card-sub">Every great flight starts with a crew.</p><div class="table-wrap"><table><thead><tr><th>Pilot</th><th>Callsign</th><th>Simulator</th></tr></thead><tbody id="roster-rows"></tbody></table></div></article>
+      </div>
+      <div class="wrap page-body">
+        <div class="content-card">
+          <div class="eyebrow">Help keep the records right</div>
+          <h2>Report an incorrect roster entry or flight</h2>
+          <p class="card-sub">Tell staff what looks wrong so they can review and correct it.</p>
+          <form id="report-form" class="form">
+            <div class="form-row">
+              <div class="field"><label for="report-type">Record type</label><select id="report-type" name="type"><option value="flight">Flight log</option><option value="pilot">Pilot roster</option></select></div>
+              <div class="field"><label for="report-reference">Callsign or flight reference</label><input id="report-reference" name="reference" required maxlength="80" placeholder="BBA123 or KCLT → KBOS"></div>
+            </div>
+            <div class="field"><label for="report-details">What should staff check?</label><textarea id="report-details" name="details" required maxlength="1000" placeholder="Describe the incorrect information."></textarea></div>
+            <button class="btn btn-outline" type="submit">Send correction request ↗</button>
+          </form>
+          <div id="report-list" class="ticket-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Bing Bong Airlines · Virtual airline based at KCLT</span><span><a href="/privacy/">Privacy Policy</a> · Flying on X-Plane &amp; MSFS · VATSIM partner · <a href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Come fly with us ↗</a></span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script data-cfasync="false">
+    (() => {
+      const button = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const label = () => {
+        const dark = root.dataset.theme === 'dark';
+        button.textContent = dark ? '☀' : '☾';
+        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', button.title);
+      };
+      button.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('bba-theme', root.dataset.theme); } catch {}
+        label();
+      });
+      label();
+    })();
+  </script>
+  <script data-cfasync="false" src="/supabase-config.js"></script>
+  <script data-cfasync="false" type="module" src="/assets/app.js"></script>
+</body>
+</html>

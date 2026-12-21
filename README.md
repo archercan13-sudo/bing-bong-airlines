@@ -31,14 +31,19 @@ The site cannot establish VAP eligibility by itself. The airline must meet the s
 2. Apply the migrations in order: run `202612190001_initial_schema.sql`, then `202612190002_scheduling_eligibility.sql`. Use either the SQL Editor or `supabase db push`; do not apply the same migrations twice.
 3. Set `url` and the project's **anon/public key** in `supabase-config.js`. Never put the service-role key in this file or any browser code.
 4. Sign up through the website. New pilot applications start as `pending`.
-5. Promote the first staff account in the SQL Editor, replacing the email:
+5. Promote the first staff account in the SQL Editor, replacing the email. The role protection trigger blocks this until an admin exists, so switch it off inside one transaction and run the whole block together:
 
    ```sql
+   begin;
+   alter table public.profiles disable trigger protect_profile_privileges;
    update public.profiles p
       set role = 'admin', status = 'active'
      from auth.users u
     where p.user_id = u.id
-      and u.email = 'your-admin-email@example.com';
+      and u.email = 'your-admin-email@example.com'
+   returning p.callsign, p.role, p.status;
+   alter table public.profiles enable trigger protect_profile_privileges;
+   commit;
    ```
 
     Active staff accounts are the training staff for rank and schedule management. In the Staff Portal, set each pilot's earned training rank before approving routes for them; new pilots default to `New Hire` and are not eligible for any route.
@@ -53,6 +58,14 @@ The site cannot establish VAP eligibility by itself. The airline must meet the s
 
    The function's `verify_jwt = false` setting is intentional: it accepts Stratos pilot API tokens and validates them itself. Do not remove the token checks in the function.
 
+   Optional: to run the Stratos sign-in rate limit on Upstash Redis, create a database at Upstash, copy its **REST** URL and token (not the read-only token), and set them as function secrets:
+
+   ```sh
+   supabase secrets set UPSTASH_REDIS_REST_URL=YOUR_REST_URL UPSTASH_REDIS_REST_TOKEN=YOUR_REST_TOKEN
+   ```
+
+   Never put these values in `supabase-config.js` or commit them. Without them, or if Redis is unreachable, the function uses the database limiter.
+
 7. In Stratos Console, configure the API base URL as:
 
    ```text
@@ -63,9 +76,15 @@ The site cannot establish VAP eligibility by itself. The airline must meet the s
 
 The API is an independent compatibility implementation based on the published StratosCore contract, not the official phpVMS module. Verify the Console handshake and a test flight before using it for real operations. Optional batched position updates require `STRATOS_BATCH_SECRET` to be set in Supabase Function Secrets and configured in Stratos Console.
 
-## Publish with GitHub Pages
+## Page layout
 
-The workflow in `.github/workflows/pages.yml` deploys the site on pushes to `main`. Enable **Settings → Pages → Build and deployment → GitHub Actions** once. The root `CNAME` file configures `bingbongairlines.us`. At your DNS provider, point the apex (`@`) to GitHub Pages with these A records:
+Each section has its own page (`index.html`, `flights/`, `routes/`, `roster/`, `help/`, `staff/`, `privacy/`). They share `assets/styles.css` and `assets/app.js`. The header and footer are repeated in each page, so change them in all seven.
+
+## Publish with GitHub Pages and Cloudflare SSL
+
+The workflow in `.github/workflows/pages.yml` deploys the site on pushes to `main`. Enable **Settings → Pages → Build and deployment → GitHub Actions** once, then enter `bingbongairlines.us` under **Settings → Pages → Custom domain**. GitHub ignores the `CNAME` file for Actions deployments, so this setting is required.
+
+In Cloudflare DNS, set every record below to **DNS only** (grey cloud) at first. Point the apex (`@`) to GitHub Pages with these A records:
 
 ```text
 185.199.108.153
@@ -83,7 +102,15 @@ For IPv6, also add these AAAA records:
 2606:50c0:8003::153
 ```
 
-Optionally, point `www` to `archercan13-sudo.github.io` with a CNAME record. After the DNS changes propagate, confirm `bingbongairlines.us` is listed under **Settings → Pages → Custom domain** and enable **Enforce HTTPS**.
+Optionally, add a `www` CNAME record pointing to `archercan13-sudo.github.io`. Remove any other A, AAAA, or CNAME records for `@` and `www`.
+
+1. Wait for GitHub to issue its certificate, then enable **Enforce HTTPS** in GitHub Pages settings.
+2. In Cloudflare, switch the records to **Proxied** (orange cloud).
+3. Set **SSL/TLS → Overview** to **Full (strict)**. Do not use **Flexible**, which causes a redirect loop with GitHub's HTTPS enforcement.
+4. Enable **SSL/TLS → Edge Certificates → Always Use HTTPS**.
+5. In Supabase, set **Authentication → URL Configuration → Site URL** to `https://bingbongairlines.us`.
+
+If GitHub later fails to renew its certificate (Cloudflare shows error 526), set the records to **DNS only**, remove and re-add the custom domain in GitHub, wait for the new certificate, then turn the proxy back on.
 
 ## Current boundaries
 

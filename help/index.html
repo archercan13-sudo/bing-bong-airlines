@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a26">
+  <meta name="description" content="Bing Bong Airlines — a friendly virtual airline based at Charlotte Douglas International Airport (CLT).">
+  <title>Help desk — Bing Bong Airlines</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script data-cfasync="false">
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('bba-theme'); } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topbar">
+      <a class="brand" href="/" aria-label="Bing Bong Airlines home">
+        <span class="brand-mark">BB</span><span>BING BONG AIRLINES<small>VIRTUAL AIRLINE · EST. AT CLT</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" data-nav="home">Home</a>
+        <a href="/flights/" data-nav="flights">Flight board</a>
+        <a href="/routes/" data-nav="routes">Routes</a>
+        <a href="/roster/" data-nav="roster">Pilot roster</a>
+        <a class="active" aria-current="page" href="/help/" data-nav="help">Help desk</a>
+        <a href="/staff/" data-nav="staff">Staff portal</a>
+        <a href="/privacy/" data-nav="privacy">Privacy</a>
+        <a class="nav-join" href="/roster/" data-nav="roster">Join the crew ↗</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="help">
+      <div class="page-heading"><div class="wrap"><div class="kicker">We’ve got your six</div><h1>Training &amp; help desk.</h1><p>Ask a question, request training, or get pointed in the right direction.</p></div></div>
+      <div class="wrap page-body two-col">
+        <article class="content-card"><div class="eyebrow">Talk to the team</div><h2>Open a ticket</h2><p class="card-sub">Choose training or general support.</p><div class="notice">Preview tickets stay in this browser. Live ticket replies and staff access require the Supabase project to be configured.</div>
+          <form id="ticket-form" class="form">
+            <div class="field"><label for="ticket-name">Your name</label><input id="ticket-name" name="name" required maxlength="60" placeholder="Your name"></div>
+            <div class="field"><label for="ticket-type">What do you need?</label><select id="ticket-type" name="type"><option>General support</option><option>Training request</option></select></div>
+            <div class="field"><label for="ticket-subject">Subject</label><input id="ticket-subject" name="subject" required maxlength="100" placeholder="A short summary"></div>
+            <div class="field"><label for="ticket-message">Details</label><textarea id="ticket-message" name="message" required maxlength="1000" placeholder="Tell us a little more..."></textarea></div>
+            <button class="btn btn-dark" type="submit">Create ticket ↗</button>
+          </form>
+        </article>
+        <article class="content-card"><div class="eyebrow">In the queue</div><h2>Your tickets <span class="pill" id="ticket-count">0 open</span></h2><p class="card-sub">Tickets created in this browser preview.</p><div id="ticket-list"></div><div class="integration"><div><strong>Need a faster answer?</strong><small>Come say hello in the community Discord.</small></div><a class="btn btn-outline btn-small" href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Join Discord ↗</a></div></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Bing Bong Airlines · Virtual airline based at KCLT</span><span><a href="/privacy/">Privacy Policy</a> · Flying on X-Plane &amp; MSFS · VATSIM partner · <a href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Come fly with us ↗</a></span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script data-cfasync="false">
+    (() => {
+      const button = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const label = () => {
+        const dark = root.dataset.theme === 'dark';
+        button.textContent = dark ? '☀' : '☾';
+        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', button.title);
+      };
+      button.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('bba-theme', root.dataset.theme); } catch {}
+        label();
+      });
+      label();
+    })();
+  </script>
+  <script data-cfasync="false" src="/supabase-config.js"></script>
+  <script data-cfasync="false" type="module" src="/assets/app.js"></script>
+</body>
+</html>

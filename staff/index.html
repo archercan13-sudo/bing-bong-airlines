@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a26">
+  <meta name="description" content="Bing Bong Airlines — a friendly virtual airline based at Charlotte Douglas International Airport (CLT).">
+  <title>Staff portal — Bing Bong Airlines</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script data-cfasync="false">
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('bba-theme'); } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topbar">
+      <a class="brand" href="/" aria-label="Bing Bong Airlines home">
+        <span class="brand-mark">BB</span><span>BING BONG AIRLINES<small>VIRTUAL AIRLINE · EST. AT CLT</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" data-nav="home">Home</a>
+        <a href="/flights/" data-nav="flights">Flight board</a>
+        <a href="/routes/" data-nav="routes">Routes</a>
+        <a href="/roster/" data-nav="roster">Pilot roster</a>
+        <a href="/help/" data-nav="help">Help desk</a>
+        <a class="active" aria-current="page" href="/staff/" data-nav="staff">Staff portal</a>
+        <a href="/privacy/" data-nav="privacy">Privacy</a>
+        <a class="nav-join" href="/roster/" data-nav="roster">Join the crew ↗</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="staff">
+      <div class="page-heading"><div class="wrap"><div class="kicker">Airline operations</div><h1>Staff flight desk.</h1><p>Review flights, roster applications, support tickets, training, and reported corrections.</p></div></div>
+      <div class="wrap page-body">
+        <article class="content-card">
+          <div class="eyebrow">Staff access</div>
+          <h2>Operations console</h2>
+          <p class="card-sub">Staff sign in with their approved airline account.</p>
+          <form id="staff-login-form" class="form">
+            <div class="form-row"><div class="field"><label for="staff-email">Email</label><input id="staff-email" name="email" type="email" autocomplete="username" required placeholder="staff@example.com"></div><div class="field"><label for="staff-password">Password</label><input id="staff-password" name="password" type="password" autocomplete="current-password" required placeholder="Account password"></div></div>
+            <button class="btn btn-dark" type="submit">Sign in to staff console</button>
+            <div id="staff-auth-message" class="card-sub" role="status"></div>
+          </form>
+          <div id="staff-preview-notice" class="notice">Staff sign-in requires the configured airline account.</div>
+          <button id="open-staff-preview" class="btn btn-dark" hidden>Open local staff preview →</button>
+          <button id="close-staff-preview" class="btn btn-outline" hidden>Close preview</button>
+          <button id="staff-sign-out" class="btn btn-outline" hidden>Sign out</button>
+        </article>
+        <div id="staff-workspace" hidden>
+          <div class="section-head" style="margin-top:24px"><div><div class="eyebrow">Sample queue</div><h2>Operations dashboard</h2></div><span class="pill">DEMO DATA</span></div>
+          <div class="lower-grid">
+            <article class="content-card"><div class="eyebrow">Support &amp; training</div><h3>Open tickets</h3><div id="staff-tickets"></div></article>
+            <article class="content-card"><div class="eyebrow">Flight review</div><h3>Review &amp; correct flights</h3><div class="table-wrap"><table><thead><tr><th>Callsign / Route</th><th>Pilot</th><th>Aircraft</th><th>Review status</th></tr></thead><tbody id="staff-flights"></tbody></table></div></article>
+            <article class="content-card"><div class="eyebrow">Membership &amp; training</div><h3>Review roster</h3><div class="table-wrap"><table><thead><tr><th>Pilot</th><th>Callsign</th><th>Simulator</th><th>Training rank</th><th>Membership</th></tr></thead><tbody id="staff-roster"></tbody></table></div></article>
+            <article class="content-card"><div class="eyebrow">Corrections</div><h3>Reported data issues</h3><div id="staff-reports"></div></article>
+            <article class="content-card"><div class="eyebrow">Aircraft fleet</div><h3>Add an aircraft</h3><form id="aircraft-form" class="form"><div class="form-row"><div class="field"><label for="aircraft-icao">ICAO type</label><input id="aircraft-icao" name="icao" required maxlength="8" placeholder="B738"></div><div class="field"><label for="aircraft-registration">Registration</label><input id="aircraft-registration" name="registration" maxlength="12" placeholder="N123BB"></div></div><div class="field"><label for="aircraft-name">Aircraft name</label><input id="aircraft-name" name="name" required maxlength="80" placeholder="Boeing 737-800"></div><button class="btn btn-outline btn-small" type="submit">Add to fleet</button></form><div id="staff-aircraft"></div></article>
+            <article class="content-card"><div class="eyebrow">Training staff · approved schedules</div><h3>Accept &amp; schedule a flight</h3><p class="card-sub">Choose a KCLT route, assign an eligible active pilot and rank, then approve the booking for Stratos.</p><form id="booking-form" class="form"><div class="form-row"><div class="field"><label for="booking-pilot">Active pilot</label><select id="booking-pilot" name="pilot_id" required></select></div><div class="field"><label for="booking-number">Flight number</label><input id="booking-number" name="flight_number" required maxlength="12" placeholder="BBA101"></div></div><div class="form-row"><div class="field"><label for="booking-route">KCLT route</label><select id="booking-route" name="arrival_icao" required></select></div><div class="field"><label for="booking-rank">Assigned rank</label><select id="booking-rank" name="assigned_rank" required></select></div></div><div class="form-row"><div class="field"><label for="booking-departure-time">Scheduled departure</label><input id="booking-departure-time" name="departure_time" type="datetime-local" required></div><div class="field"><label for="booking-aircraft">Aircraft</label><select id="booking-aircraft" name="aircraft_id" required></select></div></div><div class="field"><label for="booking-hours">Planned hours</label><input id="booking-hours" name="flight_time_hours" type="number" step="0.1" min="0.1" max="30" placeholder="2.1"></div>            <div id="booking-eligibility" class="notice" role="status" data-eligibility-message>Select a route and pilot to check rank eligibility.</div><button class="btn btn-dark btn-small" type="submit">Approve &amp; schedule flight</button></form><h3 style="margin-top:20px">Scheduled assignments</h3><div id="staff-bookings"></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Bing Bong Airlines · Virtual airline based at KCLT</span><span><a href="/privacy/">Privacy Policy</a> · Flying on X-Plane &amp; MSFS · VATSIM partner · <a href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Come fly with us ↗</a></span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script data-cfasync="false">
+    (() => {
+      const button = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const label = () => {
+        const dark = root.dataset.theme === 'dark';
+        button.textContent = dark ? '☀' : '☾';
+        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', button.title);
+      };
+      button.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('bba-theme', root.dataset.theme); } catch {}
+        label();
+      });
+      label();
+    })();
+  </script>
+  <script data-cfasync="false" src="/supabase-config.js"></script>
+  <script data-cfasync="false" type="module" src="/assets/app.js"></script>
+</body>
+</html>
