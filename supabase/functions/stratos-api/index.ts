@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { Redis } from "npm:@upstash/redis@1.41.1";
 
 const supabaseUrl = Deno.env.get("SUPABASE_URL");
 const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -18,6 +19,12 @@ if (!supabaseUrl || !serviceRoleKey || !anonKey) {
 const db = createClient(supabaseUrl, serviceRoleKey, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
+
+const redisUrl = Deno.env.get("UPSTASH_REDIS_REST_URL");
+const redisToken = Deno.env.get("UPSTASH_REDIS_REST_TOKEN");
+const redis = redisUrl && redisToken
+  ? new Redis({ url: redisUrl, token: redisToken, retry: { retries: 1, backoff: () => 100 } })
+  : null;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -41,9 +48,8 @@ function respond(body: unknown, status = 200, extraHeaders: Record<string, strin
 
 function getRoutePath(request: Request) {
   const pathname = new URL(request.url).pathname;
-  const functionMarker = "/functions/v1/stratos-api";
-  const markerIndex = pathname.indexOf(functionMarker);
-  let route = markerIndex >= 0 ? pathname.slice(markerIndex + functionMarker.length) : pathname;
+  // Supabase passes the path as /stratos-api/..., without /functions/v1.
+  let route = pathname.replace(/^(?:\/functions\/v1)?\/stratos-api(?=\/|$)/, "");
   route = route.replace(/^\/api\/stratos(?=\/|$)/, "");
   return route || "/";
 }
@@ -126,6 +132,39 @@ function pilotDetails(profile: Record<string, unknown>, email = "") {
   };
 }
 
+// Allows 5 sign-in attempts per minute per client. Uses Upstash Redis when its
+// secrets are set, and the database limiter if they are not or Redis fails.
+async function loginLimiter(bucket: string) {
+  if (redis) {
+    const key = `bba:login:${bucket}`;
+    try {
+      // MULTI creates the 60-second window and counts this attempt atomically.
+      const [, attempts] = await redis.multi()
+        .set(key, 0, { ex: 60, nx: true })
+        .incr(key)
+        .exec<[unknown, number]>();
+      return {
+        allowed: attempts <= 5,
+        fail: async () => {}, // already counted above
+        clear: async () => {
+          await redis.del(key).catch((error) => console.error("Upstash reset failed:", error));
+        },
+      };
+    } catch (error) {
+      console.error("Upstash unavailable, using the database limiter:", error);
+    }
+  }
+  return {
+    allowed: Boolean(checked(await db.rpc("acars_login_allowed", { p_bucket: bucket }))),
+    fail: async () => {
+      checked(await db.rpc("record_acars_login_failure", { p_bucket: bucket }));
+    },
+    clear: async () => {
+      checked(await db.rpc("clear_acars_login_attempt", { p_bucket: bucket }));
+    },
+  };
+}
+
 async function login(request: Request) {
   const body = await readJson(request);
   const username = requiredString(body.username, "username");
@@ -133,16 +172,15 @@ async function login(request: Request) {
   const clientIp = request.headers.get("cf-connecting-ip")
     ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim()
     ?? "unknown";
-  const bucket = await sha256(clientIp);
-  const allowed = checked(await db.rpc("acars_login_allowed", { p_bucket: bucket }));
-  if (!allowed) throw new ApiError(429, "Too many sign-in attempts. Try again in a minute.");
+  const limiter = await loginLimiter(await sha256(clientIp));
+  if (!limiter.allowed) throw new ApiError(429, "Too many sign-in attempts. Try again in a minute.");
 
   let email = username;
   if (!username.includes("@")) {
     const profile = checked(await db.from("profiles").select("user_id, status")
       .eq("callsign", username.toUpperCase()).maybeSingle());
     if (!profile) {
-      checked(await db.rpc("record_acars_login_failure", { p_bucket: bucket }));
+      await limiter.fail();
       throw new ApiError(401, "Invalid username or password.");
     }
     if (profile.status !== "active") throw new ApiError(401, "This pilot account is not active.");
@@ -157,13 +195,13 @@ async function login(request: Request) {
     body: JSON.stringify({ email, password }),
   });
   if (!authResponse.ok) {
-    checked(await db.rpc("record_acars_login_failure", { p_bucket: bucket }));
+    await limiter.fail();
     throw new ApiError(401, "Invalid username or password.");
   }
   const authData = await authResponse.json();
   const profile = await getProfileForUserId(authData.user.id);
   if (profile.status !== "active") throw new ApiError(401, "This pilot account is not active.");
-  checked(await db.rpc("clear_acars_login_attempt", { p_bucket: bucket }));
+  await limiter.clear();
 
   const token = randomToken();
   const expiry = Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 365;
