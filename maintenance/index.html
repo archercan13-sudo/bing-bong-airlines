@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maintenance — Bing Bong Airlines</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script data-cfasync="false">
+    let saved = null;
+    try { saved = localStorage.getItem('bba-theme'); } catch {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body>
+  <main class="wrap page-body" style="max-width:520px">
+    <article class="content-card">
+      <h2>We’re in the hangar</h2>
+      <p class="card-sub">The site is down for maintenance. Please check back soon.</p>
+      <p><a class="btn btn-outline" href="/">Try the site again</a></p>
+    </article>
+    <details class="content-card" style="margin-top:16px">
+      <summary>Admin login</summary>
+      <form class="form" id="login-form" style="margin-top:12px">
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="username"></div>
+        <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password"></div>
+        <button class="btn btn-dark" type="submit">Sign in</button>
+        <a href="/reset/">Forgot password?</a>
+      </form>
+      <div id="controls" hidden style="margin-top:12px">
+        <p id="state"></p>
+        <button class="btn btn-dark" type="button" id="toggle"></button>
+        <a class="btn btn-outline" href="/">Open site</a>
+        <button class="btn btn-outline" type="button" id="sign-out">Sign out</button>
+      </div>
+      <p class="card-sub" id="message" role="status"></p>
+    </details>
+  </main>
+  <script data-cfasync="false" src="/supabase-config.js"></script>
+  <script data-cfasync="false" type="module" src="/assets/maintenance.js"></script>
+</body>
+</html>

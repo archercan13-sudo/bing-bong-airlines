@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset password — Bing Bong Airlines</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script data-cfasync="false">
+    let saved = null;
+    try { saved = localStorage.getItem('bba-theme'); } catch {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body>
+  <main class="wrap page-body" style="max-width:520px">
+    <article class="content-card">
+      <h2>Reset your password</h2>
+      <form class="form" id="request-form">
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        <button class="btn btn-dark" type="submit">Send reset link</button>
+      </form>
+      <form class="form" id="update-form" hidden>
+        <div class="field"><label for="password">New password</label><input id="password" name="password" type="password" required minlength="10" autocomplete="new-password"></div>
+        <div class="field"><label for="confirm">Repeat new password</label><input id="confirm" name="confirm" type="password" required minlength="10" autocomplete="new-password"></div>
+        <button class="btn btn-dark" type="submit">Save new password</button>
+      </form>
+      <p class="card-sub" id="message" role="status"></p>
+      <a href="/staff/">Back to sign in</a>
+    </article>
+  </main>
+  <script data-cfasync="false" src="/supabase-config.js"></script>
+  <script data-cfasync="false" type="module" src="/assets/reset.js"></script>
+</body>
+</html>

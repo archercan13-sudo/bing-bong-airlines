@@ -76,6 +76,10 @@ The site cannot establish VAP eligibility by itself. The airline must meet the s
 
 The API is an independent compatibility implementation based on the published StratosCore contract, not the official phpVMS module. Verify the Console handshake and a test flight before using it for real operations. Optional batched position updates require `STRATOS_BATCH_SECRET` to be set in Supabase Function Secrets and configured in Stratos Console.
 
+## Password reset and maintenance mode
+
+Run `supabase/migrations/202612200003_maintenance.sql` once in the SQL Editor. In Supabase, add `https://bingbongairlines.us/reset/` under **Authentication → URL Configuration → Redirect URLs**. Admins turn maintenance on and off at `/maintenance/`. It only redirects website visitors; it does not block the database or the Stratos API.
+
 ## Page layout
 
 Each section has its own page (`index.html`, `flights/`, `routes/`, `roster/`, `help/`, `staff/`, `privacy/`). They share `assets/styles.css` and `assets/app.js`. The header and footer are repeated in each page, so change them in all seven.
