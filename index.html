@@ -230,8 +230,8 @@
   </main>
   <footer><div class="wrap foot"><span>© <span id="year"></span> Bing Bong Airlines · Virtual airline based at KCLT</span><span><a href="#privacy" data-page-link="privacy">Privacy Policy</a> · Flying on X-Plane &amp; MSFS · VATSIM partner · <a href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Come fly with us ↗</a></span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="supabase-config.js"></script>
-  <script type="module">
+  <script data-cfasync="false" src="supabase-config.js"></script>
+  <script data-cfasync="false" type="module">
     const KEY = 'bba-site-preview-v1';
     const PRIVACY_POLICY_VERSION = '1.0';
     const emptyState = { pilots: [], flights: [], tickets: [], reports: [] };
@@ -650,7 +650,7 @@
           .select('id, icao, name, registration, minimum_rank')
           .eq('active', true).order('icao'),
         supabaseClient.from('bookings')
-          .select('id, pilot_id, flight_number, departure_icao, arrival_icao, assigned_rank, departure_time, flight_time_hours, status, aircraft_id, aircraft(name, icao, minimum_rank), profiles(full_name, callsign, rank, rank_level)')
+          .select('id, pilot_id, flight_number, departure_icao, arrival_icao, assigned_rank, departure_time, flight_time_hours, status, aircraft_id, aircraft(name, icao, minimum_rank), profiles!pilot_id(full_name, callsign, rank, rank_level)')
           .order('created_at', { ascending: false }).limit(50)
       ]);
       const [ticketResult, rosterResult, flightResult, reportResult, aircraftResult, bookingResult] = results;
@@ -801,7 +801,7 @@
         await refreshLiveData();
       } catch (error) {
         await supabaseClient.auth.signOut();
-        message.textContent = error instanceof Error ? error.message : 'Sign-in failed.';
+        message.textContent = error?.message || 'Sign-in failed.';
       }
     });
 
