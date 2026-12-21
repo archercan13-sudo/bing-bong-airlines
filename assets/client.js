@@ -24,3 +24,14 @@ export async function maintenanceOn() {
     return false;
   }
 }
+
+export async function announcement() {
+  if (!config.url || !config.anonKey) return '';
+  try {
+    const response = await fetch(`${config.url}/rest/v1/site_settings?id=eq.1&select=announcement`,
+      { headers: { apikey: config.anonKey }, cache: 'no-store' });
+    return response.ok ? (await response.json())[0]?.announcement || '' : '';
+  } catch {
+    return '';
+  }
+}

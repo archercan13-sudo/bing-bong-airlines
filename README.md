@@ -80,6 +80,10 @@ The API is an independent compatibility implementation based on the published St
 
 Run `supabase/migrations/202612200003_maintenance.sql` once in the SQL Editor. In Supabase, add `https://bingbongairlines.us/reset/` under **Authentication → URL Configuration → Redirect URLs**. Admins turn maintenance on and off at `/maintenance/`. It only redirects website visitors; it does not block the database or the Stratos API.
 
+## Staff areas
+
+`/staff/` is Operations. `/staff/website/` is for active admins: maintenance mode and the site announcement. Run `202612210004_announcement.sql` after the maintenance SQL.
+
 ## Page layout
 
 Each section has its own page (`index.html`, `flights/`, `routes/`, `roster/`, `help/`, `staff/`, `privacy/`). They share `assets/styles.css` and `assets/app.js`. The header and footer are repeated in each page, so change them in all seven.
