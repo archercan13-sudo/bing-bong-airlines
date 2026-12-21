@@ -37,6 +37,31 @@
     .notice-blocked{background:#fbefed;color:#8b4236}
     @media(max-width:850px){.routes-grid{grid-template-columns:1fr}}
   </style>
+  <style>
+    :root{color-scheme:light}
+    .theme-toggle{border:1px solid #ffffff30}
+    :root[data-theme="dark"]{color-scheme:dark;--ink:#0b131c;--text:#e6ebef;--paper:#111c27;--paper-2:#192734;--line:#30404f;--muted:#9aa8b4;--shadow:0 18px 50px #00000040}
+    [data-theme="dark"] body{color:var(--text)}
+    [data-theme="dark"] :is(.btn-outline,.quick-link,.field input,.field select,.field textarea,.staff-grid input,.staff-grid select){color:var(--text)}
+    [data-theme="dark"] :is(.quick-link,.field input,.field select,.field textarea,.staff-grid input,.staff-grid select){background:#13202c}
+    [data-theme="dark"] :is(.partner-panel,.feature-card){background:var(--paper-2)}
+    [data-theme="dark"] :is(.privacy-home-notice,.notice,.pill,.metric-icon,.route-qualification){background:#2a3a2c;border-color:#3d523f;color:#d5e6b8}
+    [data-theme="dark"] .notice-blocked{background:#402724;color:#f4b8ad}
+    [data-theme="dark"] .status{background:#3d2f20;color:#f2c28f}
+    [data-theme="dark"] :is(.feature-card p,.field label,.consent-check,.ticket-body,.privacy-copy p,.privacy-copy li){color:#b9c5cf}
+    [data-theme="dark"] :is(.privacy-home-notice a,.consent-check a){color:#9fcbea}
+    [data-theme="dark"] :is(.btn-dark,.quick-icon){background:var(--lime);color:#121e2b}
+    [data-theme="dark"] :is(td,th){border-color:var(--line)}
+    [data-theme="dark"] .toast{background:#e6ebef;color:#121e2b}
+  </style>
+  <script data-cfasync="false">
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('bba-theme'); } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
 </head>
 <body>
   <header class="top">
@@ -53,6 +78,7 @@
         <button data-page="staff">Staff portal</button>
         <button data-page="privacy">Privacy</button>
         <button class="nav-join" data-page="roster">Join the crew ↗</button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">☾</button>
       </nav>
     </div>
   </header>
@@ -230,6 +256,24 @@
   </main>
   <footer><div class="wrap foot"><span>© <span id="year"></span> Bing Bong Airlines · Virtual airline based at KCLT</span><span><a href="#privacy" data-page-link="privacy">Privacy Policy</a> · Flying on X-Plane &amp; MSFS · VATSIM partner · <a href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Come fly with us ↗</a></span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script data-cfasync="false">
+    (() => {
+      const button = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const label = () => {
+        const dark = root.dataset.theme === 'dark';
+        button.textContent = dark ? '☀' : '☾';
+        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', button.title);
+      };
+      button.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('bba-theme', root.dataset.theme); } catch {}
+        label();
+      });
+      label();
+    })();
+  </script>
   <script data-cfasync="false" src="supabase-config.js"></script>
   <script data-cfasync="false" type="module">
     const KEY = 'bba-site-preview-v1';
