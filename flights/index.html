@@ -51,7 +51,7 @@
             <button class="btn btn-dark" type="submit">Add to flight board ↗</button>
           </form>
         </article>
-        <article class="content-card"><div class="eyebrow">From the logbook</div><h2>Accepted flight records</h2><p class="card-sub">Public audit records include callsign, route, UTC date, aircraft, and whether the pilot reports the flight was on VATSIM.</p><div class="table-wrap"><table><thead><tr><th>Route</th><th>Callsign</th><th>Pilot</th><th>Aircraft</th><th>Flight date (UTC)</th><th>VATSIM reported</th></tr></thead><tbody id="flight-rows"></tbody></table></div><div class="integration"><div><strong>SimBrief flight planning</strong><small>Build your dispatch before you fly.</small></div><a class="btn btn-outline btn-small" href="https://www.simbrief.com/system/dispatch.php" target="_blank" rel="noopener">Open SimBrief ↗</a></div><div class="integration"><div><strong>Stratos ACARS API</strong><small>Compatible endpoint is scaffolded; connect your Supabase project to activate it.</small></div><span class="status">CONFIG NEEDED</span></div></article>
+        <article class="content-card"><div class="eyebrow">From the logbook</div><h2>Accepted flight records</h2><p class="card-sub">Public audit records include callsign, route, UTC date, aircraft, and whether the pilot reports the flight was on VATSIM.</p><div class="table-wrap"><table><thead><tr><th>Route</th><th>Callsign</th><th>Pilot</th><th>Aircraft</th><th>Flight date (UTC)</th><th>VATSIM reported</th></tr></thead><tbody id="flight-rows"></tbody></table></div><div class="integration"><div><strong>SimBrief flight planning</strong><small>Build your dispatch before you fly.</small></div><a class="btn btn-outline btn-small" href="https://www.simbrief.com/system/dispatch.php" target="_blank" rel="noopener">Open SimBrief ↗</a></div><div class="integration"><div><strong>Stratos ACARS API</strong><small id="stratos-note">Checking the endpoint…</small></div><span class="status" id="stratos-status">CHECKING</span></div></article>
       </div>
     </section>
   </main>
@@ -78,5 +78,6 @@
   <script data-cfasync="false" src="/supabase-config.js"></script>
   <script data-cfasync="false" type="module" src="/assets/app.js"></script>
   <script data-cfasync="false" type="module" src="/assets/gate.js"></script>
+  <script data-cfasync="false" type="module" src="/assets/stratos-status.js"></script>
 </body>
 </html>
