@@ -40,7 +40,7 @@
     <section class="view active" id="flights">
       <div class="page-heading"><div class="wrap"><div class="kicker">The flight board</div><h1>Every leg tells a story.</h1><p>Log your flights and see the routes our pilots are flying.</p></div></div>
       <div class="wrap page-body two-col">
-        <article class="content-card"><div class="eyebrow">After landing</div><h2>Log a flight</h2><p class="card-sub">Record your callsign, route, pilot, and aircraft.</p><div class="notice">Manual logs are preview-only here. The Stratos-compatible API and shared database are scaffolded, but need a Supabase project before they can accept real flights.</div>
+        <article class="content-card"><div class="eyebrow">After landing</div><h2>Log a flight</h2><p class="card-sub">Record your callsign, route, pilot, and aircraft.</p>
           <form id="flight-form" class="form">
             <div class="form-row"><div class="field"><label for="flight-callsign">Callsign</label><input id="flight-callsign" name="callsign" required maxlength="12" placeholder="BBA123"></div><div class="field"><label for="flight-aircraft">Aircraft</label><input id="flight-aircraft" name="aircraft" required maxlength="50" placeholder="Boeing 737-800"></div></div>
             <div class="form-row"><div class="field"><label for="flight-from">Departure ICAO</label><input id="flight-from" name="from" required minlength="4" maxlength="4" placeholder="KCLT"></div><div class="field"><label for="flight-to">Arrival ICAO</label><input id="flight-to" name="to" required minlength="4" maxlength="4" placeholder="KBOS"></div></div>

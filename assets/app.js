@@ -84,7 +84,7 @@ const supabaseClient = supabaseSdk && config.url && config.anonKey
   : null;
 const supabaseConfigured = Boolean(config.url && config.anonKey);
 const isLocalHost = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-const allowStaffPreview = isLocalHost && !supabaseConfigured;
+const allowStaffPreview = false;
 const staffPreviewButton = document.getElementById('open-staff-preview');
 const staffPreviewNotice = document.getElementById('staff-preview-notice');
 if (staffPreviewButton) staffPreviewButton.hidden = !allowStaffPreview;
@@ -95,26 +95,7 @@ if (allowStaffPreview) {
 } else {
   if (staffPreviewNotice) staffPreviewNotice.textContent = 'The live staff console is available only to approved, active staff accounts.';
 }
-const sampleDesk = {
-  pilots: [
-    { id: 'pilot-1', name: 'Jordan Miles', callsign: 'BBA104', simulator: 'X-Plane 12', status: 'pending', rank: 'Training FO', rank_level: 1 },
-    { id: 'pilot-2', name: 'Casey Rivers', callsign: 'BBA208', simulator: 'Microsoft Flight Simulator', status: 'active', rank: 'Captain', rank_level: 3 }
-  ],
-  aircraft: [
-    { id: 'aircraft-1', icao: 'B738', name: 'Boeing 737-800', registration: 'N123BB', minimum_rank: 0, active: true }
-  ],
-  bookings: [],
-  flights: [
-    { id: 'flight-1', callsign: 'BBA208', pilot: 'Casey Rivers', from: 'KCLT', to: 'KBOS', aircraft: 'Boeing 737-800', flight_date: new Date().toISOString().slice(0, 10), on_vatsim: true, status: 'needs_review' }
-  ],
-  tickets: [
-    { id: 'ticket-1', type: 'Support', name: 'Casey Rivers', subject: 'Callsign not showing in roster', status: 'open', message: 'I completed my application, but my callsign is not appearing yet.', reply: '' },
-    { id: 'ticket-2', type: 'Training', name: 'Jordan Miles', subject: 'Requesting VATSIM basics', status: 'in_progress', message: 'Could I schedule a short intro to radio calls and first-time VATSIM flying?', reply: 'Thanks! A staff member will follow up with some training times.' }
-  ],
-  reports: [
-    { id: 'report-1', kind: 'flight', reference: 'BBA208 · KCLT → KBOS', details: 'Please verify the aircraft type; I think this leg was flown in an A320.', status: 'open' }
-  ]
-};
+const sampleDesk = { pilots: [], aircraft: [], bookings: [], flights: [], tickets: [], reports: [] };
 
 function readState() {
   try { return { ...emptyState, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; }
