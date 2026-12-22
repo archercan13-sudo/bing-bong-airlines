@@ -62,7 +62,12 @@ const pilotRanks = [
   { name: 'Training FO', level: 1 },
   { name: 'First Officer', level: 2 },
   { name: 'Captain', level: 3 },
-  { name: 'Senior Captain', level: 4 }
+  { name: 'Senior Captain', level: 4 },
+  { name: 'Mentor', level: 5, leadership: true },
+  { name: 'Head of Training', level: 6, leadership: true },
+  { name: 'COO', level: 7, leadership: true },
+  { name: 'CEO', level: 8, leadership: true },
+  { name: 'Founder', level: 9, leadership: true }
 ];
 const config = window.BBA_SUPABASE_CONFIG || {};
 let supabaseSdk = null;
@@ -139,7 +144,7 @@ function routeForArrival(arrival) {
 function rankOptions(route, pilotLevel, selectedRank) {
   if (!route || pilotLevel < route.rankLevel) return '<option value="">Pilot does not meet route minimum</option>';
   return pilotRanks
-    .filter(rank => rank.level >= route.rankLevel && rank.level <= pilotLevel)
+    .filter(rank => !rank.leadership && rank.level >= route.rankLevel && rank.level <= pilotLevel)
     .map(rank => `<option value="${esc(rank.name)}" ${rank.name === selectedRank ? 'selected' : ''}>${esc(rank.name)}</option>`)
     .join('');
 }
