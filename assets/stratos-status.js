@@ -13,10 +13,14 @@ if (!config.url) {
 } else {
   try {
     const response = await fetch(`${config.url}/functions/v1/stratos-api/api/stratos`, { cache: 'no-store' });
-    const data = await response.json();
-    if (data.handler !== 'Stratos') throw new Error('Unexpected response');
-    show('CONNECTED', 'The Stratos ACARS endpoint is live.', true);
+    if (!response.ok) {
+      show('NOT RESPONDING', `The endpoint answered with HTTP ${response.status}. Redeploy the stratos-api function in Supabase.`, false);
+    } else {
+      const data = await response.json();
+      if (data.handler !== 'Stratos') throw new Error('Unexpected response');
+      show('CONNECTED', 'The Stratos ACARS endpoint is live.', true);
+    }
   } catch {
-    show('NOT RESPONDING', 'The endpoint did not answer. Deploy the stratos-api function in Supabase.', false);
+    show('NOT RESPONDING', 'The browser could not reach the endpoint. Check the stratos-api function in Supabase.', false);
   }
 }

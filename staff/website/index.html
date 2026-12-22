@@ -53,7 +53,7 @@
       </div>
     </div>
   </main>
-  <footer><div class="wrap foot"><span>© <span id="year"></span> Bing Bong Airlines · Virtual airline based at KCLT</span><span><a href="/privacy/">Privacy Policy</a> · Flying on X-Plane &amp; MSFS · VATSIM partner · <a href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Come fly with us ↗</a></span></div></footer>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Bing Bong Airlines · Virtual airline based at KCLT</span><span><a href="/privacy/">Privacy Policy</a> · Flying on X-Plane &amp; MSFS · <a href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Come fly with us ↗</a></span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script data-cfasync="false">
     (() => {
@@ -72,6 +72,12 @@
       });
       label();
     })();
+  </script>
+  <script data-cfasync="false">
+    setTimeout(() => {
+      const m = document.getElementById('message');
+      if (m && m.textContent.startsWith('Checking')) m.textContent = 'This page did not finish loading. Hard refresh (Cmd + Shift + R). If it keeps happening, wait 10 minutes and try again.';
+    }, 8000);
   </script>
   <script data-cfasync="false" src="/supabase-config.js"></script>
   <script data-cfasync="false" type="module" src="/assets/website.js"></script>

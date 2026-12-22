@@ -1,4 +1,4 @@
-import { getClient, isStaff } from '/assets/client.js';
+import { getClient } from '/assets/client.js';
 
 const labels = { draft: 'Draft', scheduled: 'Scheduled', in_progress: 'In progress', completed: 'Completed', cancelled: 'Cancelled' };
 
@@ -25,6 +25,14 @@ function card(item, extra) {
 }
 
 const $ = id => document.getElementById(id);
+
+async function isStaff(client) {
+  const { data } = await client.auth.getSession();
+  if (!data.session) return false;
+  const { data: profile } = await client.from('profiles').select('role, status')
+    .eq('user_id', data.session.user.id).single();
+  return ['staff', 'admin'].includes(profile?.role) && profile.status === 'active';
+}
 const form = $('form');
 let editing = null;
 const toLocal = iso => iso ? new Date(new Date(iso) - new Date(iso).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
@@ -69,8 +77,8 @@ try {
         edit.textContent = 'Edit';
         edit.addEventListener('click', () => {
           editing = item.id;
-          for (const key of ['title', 'description', 'trainer', 'location', 'status']) form[key].value = item[key];
-          form.starts_at.value = toLocal(item.starts_at);
+          for (const key of ['title', 'description', 'trainer', 'location', 'status']) form.elements[key].value = item[key];
+          form.elements.starts_at.value = toLocal(item.starts_at);
           $('form-title').textContent = 'Edit session';
           $('save').textContent = 'Save changes';
           $('cancel-edit').hidden = false;
@@ -84,12 +92,12 @@ try {
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const values = {
-        title: form.title.value.trim(),
-        description: form.description.value.trim(),
-        trainer: form.trainer.value.trim(),
-        location: form.location.value.trim(),
-        starts_at: form.starts_at.value ? new Date(form.starts_at.value).toISOString() : null,
-        status: form.status.value
+        title: form.elements.title.value.trim(),
+        description: form.elements.description.value.trim(),
+        trainer: form.elements.trainer.value.trim(),
+        location: form.elements.location.value.trim(),
+        starts_at: form.elements.starts_at.value ? new Date(form.elements.starts_at.value).toISOString() : null,
+        status: form.elements.status.value
       };
       const query = client.from('trainings');
       const { error } = editing ? await query.update(values).eq('id', editing) : await query.insert(values);
