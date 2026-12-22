@@ -35,3 +35,11 @@ export async function announcement() {
     return '';
   }
 }
+
+export async function isStaff(client) {
+  const { data } = await client.auth.getSession();
+  if (!data.session) return false;
+  const { data: profile } = await client.from('profiles').select('role, status')
+    .eq('user_id', data.session.user.id).single();
+  return ['staff', 'admin'].includes(profile?.role) && profile.status === 'active';
+}

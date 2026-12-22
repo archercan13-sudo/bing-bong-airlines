@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a26">
+  <meta name="description" content="Bing Bong Airlines — a friendly virtual airline based at Charlotte Douglas International Airport (CLT).">
+  <title>Training admin — Bing Bong Airlines</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script data-cfasync="false">
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('bba-theme'); } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topbar">
+      <a class="brand" href="/" aria-label="Bing Bong Airlines home">
+        <span class="brand-mark">BB</span><span>BING BONG AIRLINES<small>VIRTUAL AIRLINE · EST. AT CLT</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" data-nav="home">Home</a>
+        <a href="/flights/" data-nav="flights">Flight board</a>
+        <a href="/routes/" data-nav="routes">Routes</a>
+        <a href="/roster/" data-nav="roster">Pilot roster</a>
+        <a href="/help/" data-nav="help">Help desk</a>
+        <a href="/training/" data-nav="training">Training</a>
+        <a href="/staff/" data-nav="staff">Staff portal</a>
+        <a href="/privacy/" data-nav="privacy">Privacy</a>
+        <a class="nav-join" href="/roster/" data-nav="roster">Join the crew ↗</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-heading"><div class="wrap"><div class="kicker">Training staff</div><h1>Manage training.</h1><p>Add sessions, edit them and change their status.</p></div></div>
+<nav class="wrap" style="display:flex;gap:10px;padding-top:20px" aria-label="Staff areas"><a class="btn btn-outline" href="/staff/">Operations</a><a class="btn btn-dark" href="/staff/training/">Training</a><a class="btn btn-outline" href="/staff/website/">Website</a></nav>
+    <div class="wrap page-body">
+      <p id="message" class="card-sub" role="status">Checking your access…</p>
+      <div id="tools" hidden>
+        <article class="content-card"><h2 id="form-title">Add a session</h2>
+          <form class="form" id="form">
+            <div class="field"><label for="title">Title</label><input id="title" name="title" required maxlength="120"></div>
+            <div class="field"><label for="description">Description</label><textarea id="description" name="description" rows="3" maxlength="1000"></textarea></div>
+            <div class="field"><label for="trainer">Trainer</label><input id="trainer" name="trainer" maxlength="80"></div>
+            <div class="field"><label for="location">Where (for example Discord or VATSIM)</label><input id="location" name="location" maxlength="120"></div>
+            <div class="field"><label for="starts_at">Starts (your local time)</label><input id="starts_at" name="starts_at" type="datetime-local"></div>
+            <div class="field"><label for="status">Status</label><select id="status" name="status"></select></div>
+            <button class="btn btn-dark" type="submit" id="save">Add session</button>
+            <button class="btn btn-outline" type="button" id="cancel-edit" hidden>Cancel edit</button>
+          </form></article>
+        <div id="list" style="display:grid;gap:16px;margin-top:16px"></div>
+      </div>
+    </div>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Bing Bong Airlines · Virtual airline based at KCLT</span><span><a href="/privacy/">Privacy Policy</a> · Flying on X-Plane &amp; MSFS · VATSIM partner · <a href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Come fly with us ↗</a></span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script data-cfasync="false">
+    (() => {
+      const button = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const label = () => {
+        const dark = root.dataset.theme === 'dark';
+        button.textContent = dark ? '☀' : '☾';
+        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', button.title);
+      };
+      button.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('bba-theme', root.dataset.theme); } catch {}
+        label();
+      });
+      label();
+    })();
+  </script>
+  <script data-cfasync="false" src="/supabase-config.js"></script>
+  <script data-cfasync="false" type="module" src="/assets/staff-training.js"></script>
+</body>
+</html>

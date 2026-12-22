@@ -57,6 +57,9 @@
 
 .status.ok{background:#e3f1d6;color:#2f5a1a}
 [data-theme="dark"] .status.ok{background:#2a3a2c;color:#d5e6b8}
+
+.nav :is(a,button){white-space:nowrap}
+@media (max-width:1280px){.nav :is(a,button){padding-inline:8px}.nav{gap:2px}}
 </style>
   <script data-cfasync="false">
     (() => {
@@ -79,6 +82,7 @@
         <a href="/routes/" data-nav="routes">Routes</a>
         <a href="/roster/" data-nav="roster">Pilot roster</a>
         <a href="/help/" data-nav="help">Help desk</a>
+        <a href="/training/" data-nav="training">Training</a>
         <a href="/staff/" data-nav="staff">Staff portal</a>
         <a href="/privacy/" data-nav="privacy">Privacy</a>
         <a class="nav-join" href="/roster/" data-nav="roster">Join the crew ↗</a>
