@@ -62,7 +62,7 @@
               <div class="field"><label for="report-type">Record type</label><select id="report-type" name="type"><option value="flight">Flight log</option><option value="pilot">Pilot roster</option></select></div>
               <div class="field"><label for="report-reference">Callsign or flight reference</label><input id="report-reference" name="reference" required maxlength="80" placeholder="BBA123 or KCLT → KBOS"></div>
             </div>
-            <div class="field"><label for="report-details">What should staff check?</label><textarea id="report-details" name="details" required maxlength="1000" placeholder="Describe the incorrect information."></textarea></div>
+            <div class="field"><label for="report-details">What should staff check?</label><textarea id="report-details" name="details" required maxlength="1000" placeholder="Describe the incorrect information." minlength="5"></textarea></div>
             <button class="btn btn-outline" type="submit">Send correction request ↗</button>
           </form>
           <div id="report-list" class="ticket-list"></div>

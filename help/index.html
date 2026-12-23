@@ -44,7 +44,7 @@
           <form id="ticket-form" class="form">
             <div class="field"><label for="ticket-name">Your name</label><input id="ticket-name" name="name" required maxlength="60" placeholder="Your name"></div>
             <div class="field"><label for="ticket-type">What do you need?</label><select id="ticket-type" name="type"><option>General support</option><option>Training request</option></select></div>
-            <div class="field"><label for="ticket-subject">Subject</label><input id="ticket-subject" name="subject" required maxlength="100" placeholder="A short summary"></div>
+            <div class="field"><label for="ticket-subject">Subject</label><input id="ticket-subject" name="subject" required minlength="3" maxlength="100" placeholder="A short summary"></div>
             <div class="field"><label for="ticket-message">Details</label><textarea id="ticket-message" name="message" required maxlength="1000" placeholder="Tell us a little more..."></textarea></div>
             <button class="btn btn-dark" type="submit">Create ticket ↗</button>
           </form>
