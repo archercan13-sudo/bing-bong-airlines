@@ -1,4 +1,0 @@
-project_id = "bing-bong-airlines"
-
-[functions.stratos-api]
-verify_jwt = false
