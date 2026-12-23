@@ -1,0 +1,6 @@
+name = "bba-stratos-proxy"
+main = "stratos-proxy.js"
+compatibility_date = "2026-12-01"
+routes = [
+  { pattern = "bingbongairlines.us/api/stratos*", zone_name = "bingbongairlines.us" }
+]

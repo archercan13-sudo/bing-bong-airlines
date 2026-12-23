@@ -5,6 +5,7 @@ const supabaseUrl = Deno.env.get("SUPABASE_URL");
 const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
 const batchSecret = Deno.env.get("STRATOS_BATCH_SECRET");
+const proxySecret = Deno.env.get("STRATOS_PROXY_SECRET");
 const pilotRankLevels: Record<string, number> = {
   "Training FO": 1,
   "First Officer": 2,
@@ -169,7 +170,11 @@ async function login(request: Request) {
   const body = await readJson(request);
   const username = requiredString(body.username, "username");
   const password = requiredString(body.password, "password");
-  const clientIp = request.headers.get("cf-connecting-ip")
+  // Trust the proxy's client IP only when it proves it knows the shared secret.
+  const fromProxy = proxySecret
+    && safeEqual(request.headers.get("x-bba-proxy-secret") ?? "", proxySecret);
+  const clientIp = (fromProxy ? request.headers.get("x-bba-client-ip") : null)
+    ?? request.headers.get("cf-connecting-ip")
     ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim()
     ?? "unknown";
   const limiter = await loginLimiter(await sha256(clientIp));
