@@ -256,6 +256,7 @@ function renderBookingEditor(booking, pilots, aircraft) {
   return `
     <div class="staff-record">
       <div class="staff-record-title">${esc(booking.flight_number)} · KCLT → ${esc(booking.arrival_icao)} <span class="pill">${esc(booking.status)}</span></div>
+      <button type="button" class="btn btn-outline btn-small" data-delete-booking="${esc(booking.id)}">Delete scheduled flight</button>
       <form class="form staff-booking-edit" data-booking-id="${esc(booking.id)}">
         <div class="form-row">
           <div class="field"><label>Assigned pilot</label><select name="pilot_id" required>${activePilots.map(pilot => {
@@ -389,7 +390,7 @@ async function renderStaffLive() {
       .select('user_id, full_name, callsign, simulator, status, role, rank, rank_level')
       .order('created_at', { ascending: false }).limit(100),
     supabaseClient.from('flight_logs')
-      .select('id, pilot_id, callsign, departure_icao, arrival_icao, aircraft, flight_date, on_vatsim, status, created_at')
+      .select('id, pilot_id, callsign, departure_icao, arrival_icao, aircraft, flight_date, on_vatsim, status, flight_time_hours, created_at')
       .order('created_at', { ascending: false }).limit(50),
     supabaseClient.from('issue_reports')
       .select('id, target_type, reference, details, status, created_at')
@@ -433,7 +434,7 @@ async function renderStaffLive() {
   document.getElementById('staff-flights').innerHTML = reviewFlights.length ? reviewFlights.map(flight => `
     <tr><td><input aria-label="Callsign" data-live-flight="${esc(flight.id)}" data-field="callsign" value="${esc(flight.callsign)}"><input aria-label="Departure ICAO" data-live-flight="${esc(flight.id)}" data-field="departure_icao" value="${esc(flight.departure_icao)}"><input aria-label="Arrival ICAO" data-live-flight="${esc(flight.id)}" data-field="arrival_icao" value="${esc(flight.arrival_icao)}"></td>
       <td>${esc(users.get(flight.pilot_id)?.full_name || 'Pilot')}</td>
-      <td><input aria-label="Aircraft" data-live-flight="${esc(flight.id)}" data-field="aircraft" value="${esc(flight.aircraft)}"></td>
+      <td><input aria-label="Flight hours" type="number" min="0" max="100" step="0.1" placeholder="Hours" data-live-flight="${esc(flight.id)}" data-field="flight_time_hours" value="${esc(flight.flight_time_hours ?? '')}"><input aria-label="Aircraft" data-live-flight="${esc(flight.id)}" data-field="aircraft" value="${esc(flight.aircraft)}"></td>
       <td><select aria-label="VATSIM network flight" data-live-flight="${esc(flight.id)}" data-field="on_vatsim"><option value="true" ${flight.on_vatsim ? 'selected' : ''}>Yes</option><option value="false" ${!flight.on_vatsim ? 'selected' : ''}>No</option></select><select aria-label="Review status" data-live-flight="${esc(flight.id)}" data-field="status"><option value="needs_review" ${flight.status === 'needs_review' ? 'selected' : ''}>Needs review</option><option value="accepted">Accepted</option><option value="rejected">Needs correction</option></select><button class="btn btn-outline btn-small" data-live-save-flight="${esc(flight.id)}">Save</button></td></tr>`).join('')
     : '<tr><td colspan="4" class="empty">No flights need review.</td></tr>';
 
@@ -460,13 +461,37 @@ async function renderStaffLive() {
     : '<option value="">Add an aircraft first</option>';
   refreshBookingEligibility(document.getElementById('booking-form'));
   document.getElementById('staff-aircraft').innerHTML = aircraftResult.data.map(aircraft =>
-    `<div class="staff-record-meta">${esc(aircraft.icao)} · ${esc(aircraft.name)} · ${esc(aircraft.registration || 'No registration')}</div>`).join('')
+    `<div class="staff-record-meta">${esc(aircraft.icao)} · ${esc(aircraft.name)} · ${esc(aircraft.registration || 'No registration')} <button type="button" class="btn btn-outline btn-small" data-delete-aircraft="${esc(aircraft.id)}">Delete</button></div>`).join('')
     || '<div class="empty">Add your fleet aircraft before creating bookings.</div>';
   document.getElementById('staff-bookings').innerHTML = bookingResult.data.map(booking =>
     renderBookingEditor(booking, rosterResult.data, aircraftResult.data)).join('')
     || '<div class="staff-record-meta">No approved schedules yet.</div>';
   document.querySelectorAll('.staff-booking-edit').forEach(refreshBookingEligibility);
 }
+
+document.addEventListener('click', async event => {
+  const button = event.target.closest('[data-delete-booking], [data-delete-aircraft]');
+  if (!button || !liveStaff) return;
+  const { deleteBooking, deleteAircraft } = button.dataset;
+  if (!confirm(deleteBooking ? 'Delete this scheduled flight?' : 'Remove this aircraft from the fleet?')) return;
+  button.disabled = true;
+  let result;
+  if (deleteBooking) {
+    result = await supabaseClient.from('bookings').delete().eq('id', deleteBooking).select('id');
+  } else {
+    const used = await supabaseClient.from('bookings').select('id').eq('aircraft_id', deleteAircraft).in('status', ['booked', 'in_progress']).limit(1);
+    result = used.error ? used : used.data.length
+      ? { error: { message: 'Delete or reassign this aircraft’s scheduled flights first.' } }
+      : await supabaseClient.from('aircraft').update({ active: false }).eq('id', deleteAircraft).select('id');
+  }
+  if (result.error || !result.data.length) {
+    button.disabled = false;
+    notify(result.error?.message || 'Nothing was deleted.');
+    return;
+  }
+  await renderStaffLive();
+  notify('Deleted.');
+});
 
 async function refreshLiveData() {
   try {
@@ -712,7 +737,7 @@ document.getElementById('staff-workspace')?.addEventListener('click', async even
     const flightId = liveFlightButton.dataset.liveSaveFlight;
     const patch = {};
     document.querySelectorAll(`[data-live-flight="${flightId}"]`).forEach(input => {
-      patch[input.dataset.field] = input.dataset.field === 'on_vatsim' ? input.value === 'true' : input.value;
+      patch[input.dataset.field] = input.dataset.field === 'on_vatsim' ? input.value === 'true' : input.dataset.field === 'flight_time_hours' && input.value === '' ? null : input.value;
     });
     const { error } = await supabaseClient.from('flight_logs').update(patch).eq('id', flightId);
     if (error) {
@@ -770,7 +795,7 @@ document.getElementById('staff-workspace')?.addEventListener('click', async even
     const flight = flights[index];
     if (!flight) return;
     document.querySelectorAll(`[data-flight="${index}"]`).forEach(input => {
-      flight[input.dataset.field] = input.dataset.field === 'on_vatsim' ? input.value === 'true' : input.value;
+      flight[input.dataset.field] = input.dataset.field === 'on_vatsim' ? input.value === 'true' : input.dataset.field === 'flight_time_hours' && input.value === '' ? null : input.value;
     });
     render();
     notify('Flight correction saved in the demo console.');

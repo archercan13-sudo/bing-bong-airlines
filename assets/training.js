@@ -33,7 +33,34 @@ try {
   const list = document.getElementById('list');
   const open = data.filter(item => ['scheduled', 'in_progress'].includes(item.status));
   const past = data.filter(item => !open.includes(item)).reverse();
-  open.forEach(item => list.append(card(item)));
+  const { data: auth } = await client.auth.getSession();
+  const me = auth.session?.user.id;
+  const signups = me ? (await client.from('training_signups').select('training_id, pilot_id, profiles(callsign)')).data || [] : [];
+  const controls = item => {
+    const box = document.createElement('div');
+    if (item.status !== 'scheduled') return box;
+    if (!me) { box.innerHTML = '<a href="/dashboard/">Sign in to sign up</a>'; return box; }
+    const rows = signups.filter(row => row.training_id === item.id);
+    let joined = rows.some(row => row.pilot_id === me);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn btn-outline';
+    const label = () => { button.textContent = joined ? 'Cancel sign-up' : 'Sign up'; };
+    label();
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      const table = client.from('training_signups');
+      const { error } = joined ? await table.delete().match({ training_id: item.id, pilot_id: me })
+        : await table.insert({ training_id: item.id });
+      if (error) message.textContent = error.message; else { joined = !joined; label(); message.textContent = joined ? 'Signed up.' : 'Sign-up cancelled.'; }
+      button.disabled = false;
+    });
+    box.append(button);
+    const others = rows.filter(row => row.pilot_id !== me).map(row => row.profiles?.callsign).filter(Boolean);
+    if (others.length) box.append(` Also signed up: ${others.join(', ')}`);
+    return box;
+  };
+  open.forEach(item => list.append(card(item, controls(item))));
   if (past.length) {
     const title = document.createElement('h2');
     title.textContent = 'Past sessions';
