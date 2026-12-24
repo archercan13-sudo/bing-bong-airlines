@@ -152,11 +152,6 @@ function estimateHours(arrival) {
   return Math.round((nmi / 430 + 0.5) * 10) / 10;
 }
 
-function fillPlannedHours() {
-  const hours = estimateHours(document.getElementById('booking-route').value);
-  document.getElementById('booking-hours').value = hours ?? '';
-}
-
 function refreshBookingEligibility(form) {
   const pilotSelect = form.querySelector('[name="pilot_id"]');
   const routeSelect = form.querySelector('[name="arrival_icao"]');
@@ -478,7 +473,6 @@ async function renderStaffLive() {
   document.getElementById('booking-route').innerHTML = routeOptions();
   const airportResult = await supabaseClient.from('airports').select('icao, latitude, longitude');
   airportCoords = new Map((airportResult.data || []).map(airport => [airport.icao, airport]));
-  fillPlannedHours();
   document.getElementById('booking-aircraft').innerHTML = aircraftResult.data.length
     ? aircraftResult.data.map(aircraft => `<option value="${esc(aircraft.id)}" data-minimum-rank="${Number(aircraft.minimum_rank || 0)}">${esc(aircraft.icao)} · ${esc(aircraft.name)}</option>`).join('')
     : '<option value="">Add an aircraft first</option>';
@@ -1084,7 +1078,6 @@ document.getElementById('staff-workspace')?.addEventListener('change', event => 
   if (bookingForm) refreshBookingEligibility(bookingForm);
 });
 
-document.getElementById('booking-route')?.addEventListener('change', fillPlannedHours);
 
 document.getElementById('booking-form')?.addEventListener('submit', async event => {
   event.preventDefault();
@@ -1108,7 +1101,6 @@ document.getElementById('booking-form')?.addEventListener('submit', async event 
     return;
   }
   if (liveStaff) {
-    const hours = Number(values.get('flight_time_hours'));
     const { error } = await supabaseClient.from('bookings').insert({
       pilot_id: values.get('pilot_id'),
       flight_number: values.get('flight_number').trim().toUpperCase(),
@@ -1118,7 +1110,7 @@ document.getElementById('booking-form')?.addEventListener('submit', async event 
       departure_time: departureTime,
       aircraft_id: Number(values.get('aircraft_id')),
       route: '',
-      flight_time_hours: Number.isFinite(hours) && hours > 0 ? hours : null
+      flight_time_hours: estimateHours(arrival)
     });
     if (error) {
       notify(error.message);
@@ -1147,7 +1139,7 @@ document.getElementById('booking-form')?.addEventListener('submit', async event 
     assigned_rank: values.get('assigned_rank'),
     departure_time: departureTime,
     aircraft_id: aircraft.id,
-    flight_time_hours: Number(values.get('flight_time_hours')) || null,
+    flight_time_hours: estimateHours(arrival),
     aircraft_name: aircraft.name,
     status: 'booked',
     approved_at: new Date().toISOString()
