@@ -84,7 +84,18 @@ try {
           $('cancel-edit').hidden = false;
           form.scrollIntoView({ behavior: 'smooth' });
         });
-        controls.append(select, edit);
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn btn-outline';
+        remove.textContent = 'Delete';
+        remove.addEventListener('click', async () => {
+          if (!confirm(`Delete "${item.title}" and its sign-ups? This cannot be undone.`)) return;
+          const { data: gone, error: failure } = await client.from('trainings').delete().eq('id', item.id).select('id');
+          if (editing === item.id) reset();
+          await load();
+          $('message').textContent = failure ? failure.message : gone.length ? 'Session deleted.' : 'Nothing was deleted.';
+        });
+        controls.append(select, edit, remove);
         return card(item, controls);
       }));
     };

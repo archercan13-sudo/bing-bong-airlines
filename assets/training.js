@@ -29,10 +29,10 @@ try {
   const client = await getClient();
   const { data, error } = await client.from('trainings').select('*').order('starts_at', { ascending: true, nullsFirst: false });
   if (error) throw error;
-  message.textContent = data.length ? '' : 'No training sessions are posted right now. Check back soon.';
+  message.textContent = data.some(item => item.status !== 'draft') ? '' : 'No training sessions are posted right now. Check back soon.';
   const list = document.getElementById('list');
   const open = data.filter(item => ['scheduled', 'in_progress'].includes(item.status));
-  const past = data.filter(item => !open.includes(item)).reverse();
+  const past = data.filter(item => ['completed', 'cancelled'].includes(item.status)).reverse();
   const { data: auth } = await client.auth.getSession();
   const me = auth.session?.user.id;
   const signups = me ? (await client.from('training_signups').select('training_id, pilot_id, profiles(callsign)')).data || [] : [];
