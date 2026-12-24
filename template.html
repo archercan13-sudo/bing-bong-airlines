@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a26">
+  <meta name="description" content="Bing Bong Airlines — a friendly virtual airline based at Charlotte Douglas International Airport (CLT).">
+  <!-- TEMPLATE: copy to new-page/index.html, change the title and content, then delete this comment and the robots tag. -->
+  <meta name="robots" content="noindex">
+  <title>PAGE TITLE — Bing Bong Airlines</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script data-cfasync="false">
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('bba-theme'); } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topbar">
+      <a class="brand" href="/" aria-label="Bing Bong Airlines home">
+        <span class="brand-mark">BB</span><span>BING BONG AIRLINES<small>VIRTUAL AIRLINE · EST. AT CLT</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" data-nav="home">Home</a>
+        <a href="/flights/" data-nav="flights">Flight board</a>
+        <a href="/routes/" data-nav="routes">Routes</a>
+        <a href="/roster/" data-nav="roster">Pilot roster</a>
+        <a href="/help/" data-nav="help">Help desk</a>
+        <a href="/training/" data-nav="training">Training</a>
+        <a href="/staff/" data-nav="staff">Staff portal</a><a href="https://workspace.bingbongairlines.us/">Workspace</a>
+        <a href="/privacy/" data-nav="privacy">Privacy</a>
+        <a class="nav-join" href="/roster/" data-nav="roster">Join the crew ↗</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active">
+      <div class="page-heading"><div class="wrap"><div class="kicker">Section name</div><h1>Page heading.</h1><p>One short sentence about this page.</p></div></div>
+      <div class="wrap page-body">
+        <article class="content-card">
+          <h3>Card title</h3>
+          <p>Page content goes here.</p>
+          <a class="btn btn-dark" href="/">Button text</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Bing Bong Airlines · Virtual airline based at KCLT</span><span><a href="/privacy/">Privacy Policy</a> · Flying on X-Plane &amp; MSFS · <a href="https://discord.gg/h2ZjTktrSZ" target="_blank" rel="noopener">Come fly with us ↗</a></span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script data-cfasync="false">
+    (() => {
+      const button = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const label = () => {
+        const dark = root.dataset.theme === 'dark';
+        button.textContent = dark ? '☀' : '☾';
+        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', button.title);
+      };
+      button.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('bba-theme', root.dataset.theme); } catch {}
+        label();
+      });
+      label();
+    })();
+  </script>
+  <script data-cfasync="false" src="/supabase-config.js"></script>
+  <script data-cfasync="false" type="module" src="/assets/app.js"></script>
+  <script data-cfasync="false" type="module" src="/assets/gate.js"></script>
+</body>
+</html>
