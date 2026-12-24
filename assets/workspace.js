@@ -50,7 +50,7 @@ async function render() {
     const s = list[0];
     if (!s) { app.textContent = 'That suggestion does not exist.'; return; }
     const comments = s.suggestion_comments.sort((a, b) => a.id - b.id).map(c =>
-      `<article class="content-card"><strong>Web developer</strong><p class="ws-text">${esc(c.body)}</p><small>${new Date(c.created_at).toLocaleString()}</small></article>`).join('');
+      `<article class="content-card"><strong>Cody (Web Master)</strong><p class="ws-text">${esc(c.body)}</p><small>${new Date(c.created_at).toLocaleString()}</small></article>`).join('');
     app.innerHTML = `<div class="ws">${card(s, true)}${comments || '<p>No comments yet.</p>'}${isDev ? `<form class="content-card form">
       <div class="field"><label for="status">Status</label><select id="status" name="status">${Object.entries(LABEL).map(([k, v]) => `<option value="${k}" ${k === s.status ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
       <div class="field"><label for="body">Comment (optional)</label><textarea id="body" name="body" maxlength="1500" rows="4"></textarea></div>
