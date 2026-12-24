@@ -54,8 +54,15 @@ async function render() {
     app.innerHTML = `<div class="ws">${card(s, true)}${comments || '<p>No comments yet.</p>'}${isDev ? `<form class="content-card form">
       <div class="field"><label for="status">Status</label><select id="status" name="status">${Object.entries(LABEL).map(([k, v]) => `<option value="${k}" ${k === s.status ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
       <div class="field"><label for="body">Comment (optional)</label><textarea id="body" name="body" maxlength="1500" rows="4"></textarea></div>
-      <button class="btn btn-dark">Save changes</button></form>` : ''}</div>`;
+      <button class="btn btn-dark">Save changes</button><button type="button" class="btn btn-outline" id="delete">Delete ticket</button></form>` : ''}</div>`;
     const form = app.querySelector('form');
+    if (form) app.querySelector('#delete').onclick = async () => {
+      if (!confirm('Delete this ticket, its votes and comments? This cannot be undone.')) return;
+      try {
+        must(await db.from('suggestions').delete().eq('id', id).select('id').single());
+        location.href = '/suggestions/all/';
+      } catch (error) { fail(error); }
+    };
     if (form) form.onsubmit = async e => {
       e.preventDefault();
       try {
