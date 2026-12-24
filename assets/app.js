@@ -137,6 +137,26 @@ function routeOptions(selectedArrival = '') {
     </optgroup>`).join('')}`;
 }
 
+let airportCoords = new Map();
+
+// Great-circle distance from KCLT, at a 430 kt cruise plus 30 minutes for taxi, climb and approach.
+function estimateHours(arrival) {
+  const from = airportCoords.get('KCLT');
+  const to = airportCoords.get(arrival);
+  if (from?.latitude == null || to?.latitude == null) return null;
+  const rad = Math.PI / 180;
+  const h = Math.sin((to.latitude - from.latitude) * rad / 2) ** 2
+    + Math.cos(from.latitude * rad) * Math.cos(to.latitude * rad)
+    * Math.sin((to.longitude - from.longitude) * rad / 2) ** 2;
+  const nmi = 2 * 3440.065 * Math.asin(Math.sqrt(h));
+  return Math.round((nmi / 430 + 0.5) * 10) / 10;
+}
+
+function fillPlannedHours() {
+  const hours = estimateHours(document.getElementById('booking-route').value);
+  document.getElementById('booking-hours').value = hours ?? '';
+}
+
 function refreshBookingEligibility(form) {
   const pilotSelect = form.querySelector('[name="pilot_id"]');
   const routeSelect = form.querySelector('[name="arrival_icao"]');
@@ -456,6 +476,9 @@ async function renderStaffLive() {
     ? activePilots.map(profile => `<option value="${esc(profile.user_id)}" data-rank-level="${Number(profile.rank_level || 0)}">${esc(profile.callsign)} · ${esc(profile.full_name)} · ${esc(rankName(profile.rank_level))}</option>`).join('')
     : '<option value="">No active pilots</option>';
   document.getElementById('booking-route').innerHTML = routeOptions();
+  const airportResult = await supabaseClient.from('airports').select('icao, latitude, longitude');
+  airportCoords = new Map((airportResult.data || []).map(airport => [airport.icao, airport]));
+  fillPlannedHours();
   document.getElementById('booking-aircraft').innerHTML = aircraftResult.data.length
     ? aircraftResult.data.map(aircraft => `<option value="${esc(aircraft.id)}" data-minimum-rank="${Number(aircraft.minimum_rank || 0)}">${esc(aircraft.icao)} · ${esc(aircraft.name)}</option>`).join('')
     : '<option value="">Add an aircraft first</option>';
@@ -673,6 +696,9 @@ document.getElementById('staff-workspace')?.addEventListener('submit', async eve
       departure_time: departureTime,
       aircraft_id: Number(values.get('aircraft_id'))
     };
+    // A new destination needs a new time estimate.
+    const previousArrival = bookingEditForm.querySelector('[name="arrival_icao"] option[selected]')?.value;
+    if (arrival !== previousArrival) update.flight_time_hours = estimateHours(arrival);
     if (liveStaff) {
       const { error } = await supabaseClient.from('bookings').update(update).eq('id', bookingEditForm.dataset.bookingId);
       if (error) {
@@ -1057,6 +1083,8 @@ document.getElementById('staff-workspace')?.addEventListener('change', event => 
   const bookingForm = event.target.closest('.staff-booking-edit');
   if (bookingForm) refreshBookingEligibility(bookingForm);
 });
+
+document.getElementById('booking-route')?.addEventListener('change', fillPlannedHours);
 
 document.getElementById('booking-form')?.addEventListener('submit', async event => {
   event.preventDefault();

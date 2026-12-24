@@ -376,6 +376,51 @@ async function completeFlight(userId: string, request: Request) {
   }
 }
 
+// Great-circle distance in nautical miles; null if either airport has no coordinates.
+function distanceNmi(from?: Record<string, any>, to?: Record<string, any>) {
+  if (from?.latitude == null || from?.longitude == null || to?.latitude == null || to?.longitude == null) return null;
+  const rad = Math.PI / 180;
+  const h = Math.sin((to.latitude - from.latitude) * rad / 2) ** 2
+    + Math.cos(from.latitude * rad) * Math.cos(to.latitude * rad)
+    * Math.sin((to.longitude - from.longitude) * rad / 2) ** 2;
+  return Math.round(2 * 3440.065 * Math.asin(Math.sqrt(h)));
+}
+
+// Shapes bookings the way Stratos expects them.
+async function bookingPayloads(bookings: Record<string, any>[]) {
+  const airports = checked(await db.from("airports").select("icao, latitude, longitude"));
+  const byIcao = new Map(airports.map((airport) => [airport.icao, airport]));
+  return bookings.map((booking) => {
+    const distance = distanceNmi(byIcao.get(booking.departure_icao), byIcao.get(booking.arrival_icao))
+      ?? booking.distance_nmi;
+    // Stratos joins code + number, so the number must not repeat the airline code.
+    const [, code = "BBA", number] = String(booking.flight_number).match(/^([A-Z]{2,3})?(.*)$/)!;
+    return {
+      bid_id: booking.id,
+      code,
+      number,
+      departure_airport: booking.departure_icao,
+      arrival_airport: booking.arrival_icao,
+      route: booking.route ? booking.route.split(/\s+/) : [],
+      flight_level: booking.flight_level,
+      distance,
+      // Same estimate as the staff form: 430 kt cruise plus 30 minutes.
+      flight_time: booking.flight_time_hours
+        ?? (distance == null ? null : Math.round((distance / 430 + 0.5) * 10) / 10),
+      // Stratos looks the aircraft up by its ID in /data/aircraft.
+      aircraft: booking.aircraft_id,
+      aircraft_id: booking.aircraft_id,
+      aircraft_changeable: true,
+      departure_time: booking.departure_time,
+      arrival_time: null,
+      days_of_week: [],
+      notes: "",
+      logo_light: null,
+      logo_dark: null,
+    };
+  });
+}
+
 async function handlePilotRoute(request: Request, route: string, method: string) {
   if (route === "/pilot/login" && method === "POST") return login(request);
   const pilot = await getPilot(request);
@@ -428,30 +473,11 @@ async function handlePilotRoute(request: Request, route: string, method: string)
 
   if (route === "/flights/bookings" && method === "GET") {
     const bookings = checked(await db.from("bookings")
-      .select("*, aircraft(id, icao, name, registration)")
+      .select("*")
       .eq("pilot_id", pilot.user_id)
       .eq("status", "booked")
       .order("created_at", { ascending: false }));
-    return bookings.map((booking) => ({
-      bid_id: booking.id,
-      code: booking.flight_number,
-      number: booking.flight_number,
-      departure_airport: booking.departure_icao,
-      arrival_airport: booking.arrival_icao,
-      route: booking.route ? booking.route.split(/\s+/) : [],
-      flight_level: booking.flight_level,
-      distance: booking.distance_nmi,
-      flight_time: booking.flight_time_hours,
-      aircraft: booking.aircraft?.name ?? "",
-      aircraft_id: booking.aircraft?.id ?? null,
-      aircraft_changeable: true,
-      departure_time: booking.departure_time,
-      arrival_time: null,
-      days_of_week: [],
-      notes: "",
-      logo_light: null,
-      logo_dark: null,
-    }));
+    return bookingPayloads(bookings);
   }
 
   const aircraftMatch = route.match(/^\/flights\/bookings\/(\d+)\/aircraft$/);
@@ -485,7 +511,8 @@ async function handlePilotRoute(request: Request, route: string, method: string)
     if (!aircraft) throw new ApiError(422, "Aircraft is not available.");
     if (aircraft.minimum_rank > pilot.rank_level) throw new ApiError(422, "Your pilot rank does not meet the aircraft minimum.");
     checked(await db.from("bookings").update({ aircraft_id: aircraftId }).eq("id", bidId));
-    return { bid_id: bidId, aircraft: aircraft.name, aircraft_id: aircraft.id };
+    const updated = checked(await db.from("bookings").select("*").eq("id", bidId).single());
+    return (await bookingPayloads([updated]))[0];
   }
   if (route === "/flights/unbook" && method === "POST") {
     const body = await readJson(request);
