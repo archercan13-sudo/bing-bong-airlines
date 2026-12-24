@@ -1,0 +1,4 @@
+name = "bba-workspace"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "workspace.bingbongairlines.us", custom_domain = true }]
